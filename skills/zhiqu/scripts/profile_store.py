@@ -407,6 +407,58 @@ def _income_unresolved(value):
         r'暂无明确年份|还没和家里谈|要和家里商量)',opening))
 
 
+CONCERN_FIELD = '最想弄明白的问题原答'
+
+
+def concern_field(data):
+    if data['zhiqu'] not in ('grad', 'career'):
+        return None
+    for section_index, section in enumerate(data['sections']):
+        for item_index, item in enumerate(section['items']):
+            if item['id'] != 'worry':
+                continue
+            answer = item.get('a')
+            if not isinstance(answer, str) or not answer.strip():
+                return None
+            unknown = answer.strip().rstrip('。！!？?') in {
+                '不知道', '不清楚', '不确定', '还没想好', '不想说', '不愿透露', '拒绝回答',
+            }
+            pointer = f'/sections/{section_index}/items/{item_index}/a'
+            return {'field': CONCERN_FIELD, 'category': 'self_judgment',
+                    'status': 'unknown' if unknown else 'given',
+                    'value': None if unknown else answer, 'quote': answer,
+                    'locator': f"{section['title']} / worry / {pointer}",
+                    'confirmed': False, 'answer_refs': ['worry']}
+    return None
+
+
+def concern_alignment_errors(data, parsed):
+    if data['zhiqu'] not in ('grad', 'career'):
+        return []
+    expected = concern_field(data)
+    new_intake = 'checksum' in data and data.get('intake_mode') in ('brief', 'full')
+    if new_intake and parsed.get('questionnaire') != data:
+        return ['阶段 1 中保留的问卷副本与本次原答不一致']
+    for group in ('fields', 'questionnaire_fields'):
+        if group not in parsed and group == 'questionnaire_fields':
+            continue
+        matches = []
+        for row in parsed.get(group, []):
+            if not isinstance(row, dict):
+                continue
+            if (row.get('field') == CONCERN_FIELD or 'worry' in (row.get('answer_refs') or [])
+                    or re.search(r'\bworry\b', str(row.get('locator', '')))):
+                matches.append(row)
+        # Pre-intake reports (including checksummed ones) can lack this field.
+        # Any field claiming the answer must still match the original.
+        if not matches and (expected is None or not new_intake):
+            continue
+        if expected is None or len(matches) != 1 or any(
+                matches[0].get(key) != value for key, value in expected.items()):
+            return [group + '：最想弄明白的问题原答与问卷 worry 的原文、状态或位置不一致']
+    return []
+
+
 def build_parse(raw,kind):
     data=parse_profile(raw)
     if kind not in HEADERS or data and data['zhiqu']!=kind:raise ValueError('登记与画像类型不一致')
@@ -454,6 +506,12 @@ def build_parse(raw,kind):
                        'quote':json.dumps(values,ensure_ascii=False) if values else '',
                        'locator':'画像 JSON 题目：'+', '.join(values),'confirmed':False,'answer_refs':list(values)})
         if not known:missing.append({'field':name,'question':'请补充或确认「'+name+'」','impact':'相关判断保留未知，不能当作没有资格','ask':'本人','answer_refs':refs})
+    if 'checksum' in data and (concern := concern_field(data)) is not None:
+        fields.append(concern)
+        if concern['status'] == 'unknown':
+            missing.append({'field': CONCERN_FIELD, 'question': '本人未明确要讨论的问题',
+                            'impact': '不能自行设定本人最想解决的问题', 'ask': '不主动追问拒答',
+                            'answer_refs': ['worry']})
     # Visible required omissions outside FIELD_MAP still need an operator question.
     # They remain gaps, not invented answers or an automatic refusal to plan.
     required_gaps=[]
@@ -517,8 +575,13 @@ def alignment_errors(case_dir):
         if not (folder/'profile_parse.json').exists():return ['有画像数据，请先运行 case_check.py <案例目录> --stage 1 --parse-profile']
         parsed=json.loads((folder/'profile_parse.json').read_text())
         if parsed.get('source')!=expected['source']:return ['画像已更新，须优先采用最新存档并重新解析，不能沿用旧作答']
+        concern_errors = concern_alignment_errors(data, parsed)
+        if concern_errors:
+            return concern_errors
         fields={f['field']:f for f in parsed.get('questionnaire_fields',parsed.get('fields',[]))}
         for f in expected['fields']:
+            if f['field'] == CONCERN_FIELD:
+                continue  # Already checked against the original, including historical parses.
             if f['field'] in (*dict(GRAD_EXAM_ANSWERS),*(x[0]for x in CAREER_ORIGINAL_ANSWERS),'工作边界原答'):
                 # The checklist consumes analysis fields, not only the frozen
                 # questionnaire projection. Audit both, including duplicate names.

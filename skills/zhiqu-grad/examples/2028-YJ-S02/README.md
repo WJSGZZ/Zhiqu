@@ -4,4 +4,4 @@
 
 人物回答唯一来源：[模拟人物库](../../../zhiqu-shared/references/sim-personas.md)。
 
-完整试跑自评通过、等待独立审核；操控者未填写确认，不能据此交付真实客户。
+本例是模拟报告。独立审核结果见[复核记录](review.json)，交付所需的人工确认见[操控者核查单](operator_check.md)。

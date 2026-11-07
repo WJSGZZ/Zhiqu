@@ -38,6 +38,6 @@ python3 skills/zhiqu/scripts/case_check.py skills/zhiqu-career/examples/2027-QZ-
 
 阶段文件逐项记录画像解析、问题方向、规则、候选、证据、计算输入及判断；`narrative.json`只放受控的分析文字。组装器按[内容合同](../../references/report-contract.json)生成报告，随后核版面、来源和数字。修改输入后须更新来源绑定并重算，再由组装器生成；不手改生成的正文。
 
-[操控者核查单](operator_check.md)单独列出核什么、去哪里核、核完填什么；操控者是交付报告前亲自核查关键信息的人。本例全部勾选待实际核查。[复核记录](review.json)保留制作自评并等待独立审核，检查步骤通过不代表已获准真实交付；`--delivery`会继续检查本人核查与独立批准。
+[操控者核查单](operator_check.md)单独列出核什么、去哪里核、核完填什么；操控者是交付报告前亲自核查关键信息的人。[复核记录](review.json)列出本例的自评与独立审核状态。`--delivery`会继续检查本人核查与独立批准。
 
 `check_demos.py`重新排盘、复算既有预算及条件情景，并检查工作流和生成快照。没有真实录取或offer，不把条件情景当成已经获得的选择。

@@ -21,7 +21,7 @@
     "check_demos.py": "67d4edc1cd737beeb6729783a736e667a97c12d8f7de2de673632d9d5c3370b8",
     "report.py": "c1a2e82e6ce5fb9fefd866e14679a24f1ad5dcdcf56e2bdc1d578668d10e1cd8",
     "render_report.py": "17c81658af1834fc1216d61ca3c11070934229a74d8d1175a1602a348ffd1c0f",
-    "profile_store.py": "42218ba8bf34934c9afb4619ec477258cd6e842de7939ca2134f39106ed2cf08",
+    "profile_store.py": "7344bd1215457f0678bd805f3fd26f9cb8207e51aa1ee78f2a784ddffbf914f2",
     "claim_guards.py": "54bab4d942fafd148190df73cad34805538662b0a152ec5701c8a960e28dbd1d",
     "source_authentication.py": "b18201e997e0b4ca33c879979bc03f81deab1ea5edbbbc74cab6bf622821f278",
     "official_source_audit.py": "c09c40a2c5eec18318fbb1fa52393ee37b4e63f636ec7ea3999084d12ecc0df1",
@@ -2070,6 +2070,25 @@
         }
       },
       "previous_trace_sha256": "54d3477ba1ca60ef46027acdc7277ea91a0b6ab1ed17ceaf799a37bee524657e",
+      "assembled_markdown_sha256": "5b32adb9f81133bd864cf2d979f5b6fcb4866562f99022ea7414c67342895c2a",
+      "appendix_materials_unchanged": true,
+      "original_artifacts": {
+        "report.md": "5b32adb9f81133bd864cf2d979f5b6fcb4866562f99022ea7414c67342895c2a",
+        "report.html": "7438573d6d2fd22682e4677c25c96930d9aabb08f9fc9f92c72dda20fcad85b2",
+        "2027-YJ-S01-report.pdf": "1b9d665ce265c6efa9c544b696bd6c91d8f0bce8c2d6ad0eae2c97e819bc9f42"
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "kind": "planning_intake_concern_compatibility",
+      "reason": "首次咨询原答引用校验兼容复验。逐例重建的正文、数字引用及核对材料一致，原画像、计算、逐句判定与 PDF 保持原快照。此次只登记画像工具版本；原复核结论与交付状态按原记录保留。",
+      "changed_tools": {
+        "profile_store.py": {
+          "before": "42218ba8bf34934c9afb4619ec477258cd6e842de7939ca2134f39106ed2cf08",
+          "after": "7344bd1215457f0678bd805f3fd26f9cb8207e51aa1ee78f2a784ddffbf914f2"
+        }
+      },
+      "previous_trace_sha256": "0c1e9055fb52693c2d12ae13644f0fd0168eba0cd5a6ee1e551bd1291112a3bf",
       "assembled_markdown_sha256": "5b32adb9f81133bd864cf2d979f5b6fcb4866562f99022ea7414c67342895c2a",
       "appendix_materials_unchanged": true,
       "original_artifacts": {

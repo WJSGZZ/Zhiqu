@@ -18,6 +18,8 @@ description: 知衢 · 读研规划。读取「知衢 · 硕士版」问卷生�
 
 ## 工作流程
 
+先按[首次回应](../zhiqu-shared/references/profile-input.md#读研和求职的首次回应)读原答，即使只有两三题也先回答本人眼下的问题。例如只说“工作还是考研，家里只能支持我一年”，先把全职备考需要的空档与找工作或在职准备比较；若备考时间是否够用取决于支持从何时起算，就先问这一点。此时可以暂不定校。已有明确目标且需要比较时，再进入完整个案。
+
 完整读研个案须留存哪些阶段文件，见 [case-workflow.md](references/case-workflow.md)；各节组件登记在 [report-contract.json](references/report-contract.json)。 阶段文件由共用 `planning_report.py` 组装，操作见[总纲的工具用法](../zhiqu-shared/references/report-workflow.md#使用工具)。
 
 0. **登记并选择最新画像**。新画像按 `zhiqu="grad"`、`schema=1` 识别；校验 JSON 后，用 `profile_store.py` 按操控者（交付报告前亲自核查关键信息的人）给的案例号存到本机案例目录，`case.json` 记录当前画像文件和题目指纹 `form`。同一案例以 `latest` 返回的最新一版为准，用 `diff` 核对作答变化；真实画像与总登记不提交到仓库。格式和操作见[画像输入与存档](../zhiqu-shared/references/report-workflow.md#画像输入与存档)。
@@ -61,7 +63,7 @@ description: 知衢 · 读研规划。读取「知衢 · 硕士版」问卷生�
    - 「性格与传统视角」一节有八字时，读 `../zhiqu-shared/references/bazi-lens.md`：八字只作传统视角，与性格作答、现实三方对照，不进入打分和排序。
 
    前景判断同高考版：若同时安装了 `zhiqu`，读 `../zhiqu-shared/references/outlook.md`（专业和行业的有条件前景）和 `../zhiqu-shared/references/job-market.md`（全国就业形势，每次先更新数字）。用条件句写前景，兴趣优先，前景只用来排除风险。
-4. **确定方向后再收集数据**（`references/data-sources.md`）。只收集和这位学生的候选相关的数据：
+4. **确定方向后再收集数据**（`references/data-sources.md`）。取数前，对照想做的工作、已学专业与实际经历，检查候选里有没有漏掉直接对口的专业学位；保留或排除都要给本人的具体理由，做法见[考研择校](references/kaoyan.md)。只查与这位学生的候选相关的数据：
    - 为当前判断确有必要的可比年份复试线和拟录取分数统计；
    - 招生目录与推免人数；
    - 合作办学项目的教育部名单条目与招生简章；

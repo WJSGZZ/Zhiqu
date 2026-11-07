@@ -10,6 +10,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import profile_store as store
+from planning_intake import intake
 
 
 HEADERS = {'gaokao': '【高考志愿 · 自我盘点】', 'grad': '【读研 · 自我盘点】', 'career': '【求职 · 自我盘点】'}
@@ -37,6 +38,178 @@ def legacy_profile(kind='grad', stamp='2026-10-19T12:00:00+08:00', answers=None)
     data = {'zhiqu': kind, 'form': 'legacy', 'filled_at': stamp,
             'answers': answers or {'text': {'major': '数学（模拟）'}, 'radio': {}, 'check': {}, 'rank': []}}
     return HEADERS[kind] + '\n模拟旧版画像\n' + json.dumps(data, ensure_ascii=False)
+
+
+class FirstConsultation(unittest.TestCase):
+    def brief(self, kind, entries):
+        data = document(kind=kind, items=entries)
+        data['intake_mode'] = 'brief'
+        data['collapsed'] = ['priority']
+        data['counts'] = {'visible':len(entries), 'answered':sum('a' in item for item in entries)}
+        data['checksum'] = store.checksum(data)
+        return json.dumps(data, ensure_ascii=False)
+
+    def test_sparse_grad_concern_stays_verbatim_and_locatable_in_stage_one(self):
+        concern = '我该考研还是先工作？家里只能支持我一年。'
+        raw = self.brief('grad', [
+            {'id':'stage', 'q':'阶段', 'status':'已答', 'a':'还在考虑'},
+            {'id':'grade', 'q':'年级', 'status':'未填', 'required':True},
+            {'id':'worry', 'q':'最想弄明白什么', 'status':'已答', 'a':concern},
+        ])
+        view = intake(raw)
+        self.assertEqual(view['intake_mode'], 'brief')
+        self.assertEqual(view['visible_unanswered'], 1)
+        self.assertEqual([x['id'] for x in view['answers']], ['stage'])
+        self.assertEqual(view['concern']['a'], concern)
+        self.assertEqual(view['concern']['pointer'], '/sections/0/items/2/a')
+        parsed = store.build_parse(raw, 'grad')
+        self.assertEqual(parsed['questionnaire']['sections'][0]['items'][2]['a'], concern)
+        fields = {row['field']:row for row in parsed['fields']}
+        self.assertEqual(fields['预算']['status'], 'unknown')
+        self.assertIsNone(fields['预算']['value'])
+
+    def test_career_keeps_uncertainty_and_family_answer_without_inventing_preferences(self):
+        raw = self.brief('career', [
+            {'id':'org_type', 'q':'你想进哪类单位', 'status':'已答', 'a':['还没想好']},
+            {'id':'fam_plan', 'q':'家里的办法', 'status':'已答', 'a':'家里只能支持我一年，金额不想说'},
+            {'id':'worry', 'q':'现在最纠结什么', 'status':'未填'},
+        ])
+        view = intake(raw)
+        self.assertIsNone(view['concern'])
+        self.assertEqual(view['visible_unanswered'], 1)
+        self.assertEqual([x['a'] for x in view['answers']],
+                         [['还没想好'], '家里只能支持我一年，金额不想说'])
+        parsed = store.build_parse(raw, 'career')
+        fields = {row['field']:row for row in parsed['fields']}
+        for name in ('单位类型偏好', '收入底线', '多快需要收入'):
+            self.assertEqual(fields[name]['status'], 'unknown')
+        self.assertEqual(parsed['questionnaire']['sections'][0]['items'][1]['a'],
+                         view['answers'][1]['a'])
+
+    def test_old_rank_and_legacy_text_can_start_without_current_counts(self):
+        old = document(kind='career', items=[], rank=['工作内容', '城市'])
+        result = intake(json.dumps(old, ensure_ascii=False))
+        self.assertIsNone(result['visible_unanswered'])
+        self.assertIsNone(result['concern'])
+        self.assertEqual(result['answers'][0]['pointer'], '/rank')
+        self.assertEqual(result['answers'][0]['a'], old['rank'])
+        text = HEADERS['grad'] + '\n我还没想好考研还是工作。'
+        self.assertEqual(intake(text), {'kind':'grad', 'legacy_text':text})
+        converted = intake(legacy_profile(kind='career', answers={
+            'text':{'worry':'我想知道如何选岗位'}, 'radio':{}, 'check':{}, 'rank':[],
+        }))
+        self.assertEqual(converted['concern']['a'], '我想知道如何选岗位')
+
+    def test_formal_concern_cannot_be_reworded_or_shadowed(self):
+        from planning_workflow import PlanningCase
+        from planning_report import generate
+        for kind in ('grad', 'career'):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as temp:
+                folder = Path(temp)
+                raw = self.brief(kind, [
+                    {'id':'worry', 'q':'现在最纠结什么', 'status':'已答', 'a':'我不清楚自己想不想读研'},
+                ])
+                store.dump(folder/'case.json', {'kind':kind, 'case_id':'模拟', 'data_commit':'test'})
+                (folder/'profile.json').write_text(raw)
+                store.prepare(folder)
+                parse_file = folder/'profile_parse.json'
+                result = json.loads(parse_file.read_text())
+                original = result['fields'][-1]
+                self.assertEqual(original['quote'], '我不清楚自己想不想读研')
+                self.assertIn(intake(raw)['concern']['pointer'], original['locator'])
+                case = PlanningCase(folder)
+                case.stage1()
+                self.assertEqual(case.errors, [])
+                index = len(result['fields']) - 1
+                self.assertEqual(case.expand('{{p:/fields/'+str(index)+'/value}}'), original['quote'])
+                alias = {'field':'眼下要做的决定', 'category':'preference', 'status':'given',
+                         'value':'我一定要读研', 'quote':'我一定要读研', 'confirmed':False,
+                         'locator':'画像 JSON 题目：worry', 'answer_refs':['worry']}
+                for key, replacement in [('value', '我一定要读研'), ('quote', '我一定要读研'),
+                                         ('category', 'preference'), ('status', 'inferred'),
+                                         ('locator', '别的题'), ('answer_refs', ['more'])]:
+                    changed = json.loads(json.dumps(result))
+                    changed['questionnaire_fields'] = result['fields']
+                    changed['fields'][-1][key] = replacement
+                    store.dump(parse_file, changed)
+                    self.assertTrue(any('worry' in x for x in store.alignment_errors(folder)), key)
+                for rows in (result['fields'][:-1], [*result['fields'], alias],
+                             [*result['fields'][:-1], alias]):
+                    changed = dict(result, fields=rows)
+                    store.dump(parse_file, changed)
+                    case = PlanningCase(folder)
+                    case.stage1()
+                    self.assertTrue(any('worry' in x for x in case.errors))
+                with self.assertRaisesRegex(ValueError, 'worry'):
+                    generate(folder, html_only=True, profile_version='profile.json')
+                self.assertFalse((folder/'report.html').exists())
+
+    def test_full_and_brief_forms_allow_an_unknown_or_blank_concern(self):
+        from planning_workflow import PlanningCase
+        for kind in ('grad', 'career'):
+            for mode in ('brief', 'full'):
+                for answer in ('不清楚', None):
+                    with self.subTest(kind=kind, mode=mode, answer=answer), tempfile.TemporaryDirectory() as temp:
+                        folder = Path(temp)
+                        item = {'id':'worry', 'q':'最想弄明白什么',
+                                'status':'已答' if answer else '未填'}
+                        if answer:
+                            item['a'] = answer
+                        data = json.loads(self.brief(kind, [item]))
+                        data['intake_mode'] = mode
+                        data['checksum'] = store.checksum(data)
+                        store.dump(folder/'case.json', {'kind':kind})
+                        store.dump(folder/'profile.json', data)
+                        store.prepare(folder)
+                        case = PlanningCase(folder)
+                        case.stage1()
+                        self.assertEqual(case.errors, [])
+                        parsed = case.data['profile_parse.json']
+                        rows = [r for r in parsed['fields'] if r['field'] == store.CONCERN_FIELD]
+                        if answer:
+                            self.assertEqual([row['status'] for row in rows], ['unknown'])
+                            self.assertIsNone(rows[0]['value'])
+                            self.assertEqual(rows[0]['quote'], answer)
+                            self.assertIn(store.CONCERN_FIELD, [r['field'] for r in parsed['missing']])
+                        else:
+                            self.assertEqual(rows, [])
+                            parsed['fields'].append({'field':'实际疑问', 'status':'given',
+                                                     'value':'决定读研', 'answer_refs':['worry']})
+                            store.dump(folder/'profile_parse.json', parsed)
+                            self.assertTrue(any('worry' in x for x in store.alignment_errors(folder)))
+
+    def test_historical_sealed_analysis_without_concern_still_reads(self):
+        for kind in ('grad', 'career'):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as temp:
+                folder = Path(temp)
+                raw = self.brief(kind, [
+                    {'id':'worry', 'q':'想问什么', 'status':'已答', 'a':'不清楚'},
+                ])
+                old = json.loads(raw)
+                del old['intake_mode']
+                old['checksum'] = store.checksum(old)
+                store.dump(folder/'case.json', {'kind':kind})
+                (folder/'profile.json').write_text(json.dumps(old, ensure_ascii=False))
+                store.prepare(folder)
+                parse_file = folder/'profile_parse.json'
+                parsed = json.loads(parse_file.read_text())
+                self.assertIsNone(parsed['fields'][-1]['value'])
+                self.assertIn(store.CONCERN_FIELD, [row['field'] for row in parsed['missing']])
+                parsed['fields'].pop()
+                parsed['missing'] = [row for row in parsed['missing'] if row['field'] != store.CONCERN_FIELD]
+                store.dump(parse_file, parsed)
+                self.assertEqual(store.alignment_errors(folder), [])
+                parsed['fields'].append({'field':'眼下要做的决定', 'category':'preference',
+                                         'status':'given', 'value':'必须读研', 'answer_refs':['worry']})
+                store.dump(parse_file, parsed)
+                self.assertTrue(any('worry' in x for x in store.alignment_errors(folder)))
+
+    def test_intake_uses_existing_integrity_check(self):
+        raw = self.brief('career', [
+            {'id':'worry', 'q':'最想弄明白什么', 'status':'已答', 'a':'希望留在本地'},
+        ])
+        with self.assertRaisesRegex(ValueError, '画像可能被改动或不完整'):
+            intake(raw.replace('希望留在本地', '希望去外地'))
 
 
 class LegacyStudyExcerpts(unittest.TestCase):
