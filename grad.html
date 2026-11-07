@@ -6,7 +6,7 @@
 <title>读研 · 自我盘点</title>
 <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.7/lunar.js" defer></script>
 <link rel="icon" type="image/png" href="assets/logo-192.png">
-<link rel="stylesheet" href="assets/questionnaire.css?v=20261022a">
+<link rel="stylesheet" href="assets/questionnaire.css?v=20261107a">
 </head>
 <body data-profile-kind="grad">
 
@@ -20,14 +20,15 @@
     <p class="eyebrow">知衢 · 硕士版</p>
     <h1>读研 · 自我盘点</h1>
     <p class="motto">知其所往，方行其衢。</p>
-    <p class="tag">考研、保研、境外读研、中外合作办学、先工作再读，先比较这几条路，再选学校。约 20 分钟。</p>
+    <p class="tag">还在犹豫要不要读研，或是已经在选学校、比录取，都可以从这里开始。</p>
   </div>
 
+  <div data-planning-intake></div>
   <div class="intro">
-    <p class="lede">读研要再花两到三年和一笔钱，先想清楚为什么读。</p>
-    <p>同样是"读个研"，统考、境外申请、国内的中外合作项目，规则、花费、拿到的证书都不一样；有些路一旦错过报名时间，就要再等一年。所以这份问卷先问你为什么读、现在在哪、能投入什么，再谈去哪里。</p>
+    <p class="lede">你现在最想弄清楚什么？可以先从这一件事说起。</p>
+    <p>如果已经有目标，完整问卷会多问一些细节。比如在两份录取之间选，要看总花费、答复期限，也要知道你更愿意去哪。</p>
     <hr class="rule">
-    <p>问卷共十一节，其中「方向与状态」「性格与传统视角」两节可选，每节开头有一句"<b>为什么问这个</b>"。<b>有些题会随你的选择追问</b>，比如勾了"境外读研"，下面会问预算和语言。不确定的可以留空。</p>
+    <p>完整问卷共十一节。有些题会随选择展开，比如在「路径与打算」勾选境外读研，就会问预算和语言。不确定的可以留空。</p>
     <p><span class="how">最后一步</span>填完点“复制我的画像”，直接粘贴发回即可。想争取保研或已经有推免机会的，在「路径与打算」一节勾选，会有几道追问。</p>
   </div>
 
@@ -35,13 +36,16 @@
 
     <section class="section" data-title="你现在的位置"><div class="card">
       <div class="sec-head"><div class="badge">一</div><div class="sec-title">你现在的位置</div></div>
-      <p class="sec-why">读研的路能不能走，首先取决于时间：考研每年 10 月报名、12 月初试，错过就要等一年；境外申请多在大四上学期开始。所以先弄清你读到哪了、想哪年入学。</p>
+      <p class="sec-why">刚开始考虑时，可以先比较读研和工作。已经拿到录取时，要先看哪天必须答复。你现在的处境决定了该先查什么。</p>
+
+      <div data-profile-id="worry" data-intake-core class="q"><div class="q-label" id="worry-label">现在最纠结、最想弄明白的一件事<span class="opt-note">（选填）</span></div>
+        <textarea id="worry" aria-labelledby="worry-label" placeholder="例如：我喜欢现在的专业，还没想清楚是去工作，还是再读几年。"></textarea></div>
 
       <div data-profile-id="name" class="q"><div class="q-label">怎么称呼你？<span class="opt-note">（可留空）</span></div>
         <input type="text" id="name" placeholder="昵称即可"></div>
 
-      <div data-profile-id="grade" class="q req"><div class="q-label">你现在是？</div>
-        <div class="opts">
+      <div data-profile-id="grade" data-intake-core class="q req"><div class="q-label" id="grade-label">你现在是？</div>
+        <div class="opts" role="radiogroup" aria-labelledby="grade-label">
           <label class="opt"><input type="radio" name="grade" value="大一"><span class="box">大一</span></label>
           <label class="opt"><input type="radio" name="grade" value="大二"><span class="box">大二</span></label>
           <label class="opt"><input type="radio" name="grade" value="大三"><span class="box">大三</span></label>
@@ -66,8 +70,8 @@
       <div data-profile-id="entry_year" class="q req"><div class="q-label">想哪一年入学读研？</div>
         <input type="text" id="entry_year" placeholder="例如：2027 年秋季；还不确定就写大概"></div>
 
-      <div data-profile-id="stage" class="q req"><div class="q-label">你现在处在哪个阶段？</div>
-        <div class="opts stack">
+      <div data-profile-id="stage" data-intake-core class="q req"><div class="q-label" id="stage-label">你现在处在哪个阶段？</div>
+        <div class="opts stack" role="radiogroup" aria-labelledby="stage-label">
           <label class="opt"><input type="radio" name="stage" value="还在考虑要不要读研"><span class="box">还在考虑要不要读研</span></label>
           <label class="opt"><input type="radio" name="stage" value="决定了，还没开始准备"><span class="box">决定了，还没开始准备</span></label>
           <label class="opt"><input type="radio" name="stage" value="正在备考或准备申请"><span class="box">正在备考 / 准备申请</span></label>
@@ -135,8 +139,8 @@
         </div>
         <input data-profile-label="本科学校名称" class="mt" type="text" id="school_name" placeholder="学校名（选填；境外申请时有的学校按具体院校名单定要求）"></div>
 
-      <div data-profile-id="major" class="q req"><div class="q-label">本科专业</div>
-        <input type="text" id="major" placeholder="例如：汉语言文学、电气工程及其自动化"></div>
+      <div data-profile-id="major" data-intake-core class="q req"><div class="q-label" id="major-label">本科专业</div>
+        <input type="text" id="major" aria-labelledby="major-label" placeholder="例如：汉语言文学、电气工程及其自动化"></div>
       <div data-profile-id="degree_status" class="q req"><div class="q-label">目前的学历、学位与取得时间</div>
         <input type="text" id="degree_status" placeholder="例如：本科在读，预计 2027 年 6 月获毕业证和学士学位；专科毕业、尚无学士学位；已有硕士也请注明"></div>
 <div data-show-when="grade=大四|大五（五年制）|已毕业3年内|已毕业3年以上|硕士在读或已毕业"><div data-profile-id="work_chance" class="q"><div class="q-label">手里有没有工作机会？</div>
@@ -835,10 +839,10 @@
 
     <section class="section" data-title="优先级排序"><div class="card">
       <div class="sec-head"><div class="badge">十</div><div class="sec-title">优先级排序</div></div>
-      <p class="sec-why">几样都想要时，靠这个排序取舍；后面给每个候选打分，就按这个顺序定权重。</p>
+      <p class="sec-why">如果一所学校的平台更好，另一所花费更低，你更愿意保住哪一项？只排你想清楚的，比较候选时会按你的先后顺序说明取舍。</p>
 
-      <div data-profile-id="priority" class="q req" id="rankq"><div class="q-label">按重要程度，依次点选下面七项（先点最重要的）</div>
-        <p class="hint">点一下 = 排上序号；再点一下 = 取消。</p>
+      <div data-profile-id="priority" class="q" id="rankq"><div class="q-label">按重要程度，依次点选下面七项（先点最重要的）</div>
+        <p class="hint">这道题可以留空，也可以只点你已经想清楚的几项。再点一次已选项可以取消。</p>
         <div class="rank" id="rank">
           <button type="button" class="rank-item" data-id="学校层次与平台"><span class="rank-num">–</span><span>学校层次 · 平台</span></button>
           <button type="button" class="rank-item" data-id="专业方向"><span class="rank-num">–</span><span>专业方向 · 兴趣</span></button>
@@ -854,10 +858,7 @@
 
     <section class="section" data-title="心里话"><div class="card">
       <div class="sec-head"><div class="badge two">十一</div><div class="sec-title">你心里的话</div></div>
-      <p class="sec-why">有些事只有你自己能说：你在担心什么，家里怎么想。写得越具体，分析越贴近你。</p>
-
-      <div data-profile-id="worry" class="q"><div class="q-label">现在最纠结、最想弄明白的一件事<span class="opt-note">（选填）</span></div>
-        <textarea id="worry" placeholder="例如：到底该考研还是去香港读一年？"></textarea></div>
+      <p class="sec-why">听来的消息会影响选择。写下是谁说的、具体说了什么，之后就能按你关心的问题去核实。</p>
 
       <div data-profile-id="advice" class="q"><div class="q-label">已经听到的建议或消息<span class="opt-note">（选填）</span></div>
         <textarea id="advice" placeholder="例如：学长说某校今年扩招；中介说某项目包录取……我们会逐条核实。"></textarea></div>
@@ -900,7 +901,7 @@
 </div>
 
 <script src="assets/profile-recipient.js?v=20261019p"></script>
-<script src="assets/questionnaire.js?v=20261109a"></script>
+<script src="assets/questionnaire.js?v=20261202a"></script>
 <script>
   function updateBaziPreview(){
     var el=document.getElementById('baziPreview'); if(!el) return;
@@ -976,7 +977,7 @@
   function saveState(){
     try{
       var d={text:{},radio:{},check:{},rank:rankOrder};
-      document.querySelectorAll('input[type=text],input[type=number],input[type=date],input[type=month],input[type=time],textarea').forEach(function(el){ if(el.id&&el.value) d.text[el.id]=el.value; });
+      document.querySelectorAll('.q input[type=text],.q input[type=number],.q input[type=date],.q input[type=month],.q input[type=time],.q textarea').forEach(function(el){ if(el.id&&el.value) d.text[el.id]=el.value; });
       document.querySelectorAll('input[type=radio]:checked').forEach(function(el){ if(el.name) d.radio[el.name]=el.value; });
       document.querySelectorAll('input[type=checkbox]:checked').forEach(function(el){ if(el.name){ (d.check[el.name]=d.check[el.name]||[]).push(el.value); } });
       localStorage.setItem(STORE_KEY, JSON.stringify(d));
@@ -986,7 +987,7 @@
     try{
       var raw=localStorage.getItem(STORE_KEY); if(!raw) return false;
       var d=JSON.parse(raw); if(!d) return false;
-      if(d.text) Object.keys(d.text).forEach(function(id){ var el=document.getElementById(id); if(el) el.value=d.text[id]; });
+      if(d.text) Object.keys(d.text).forEach(function(id){ var el=document.getElementById(id); if(el && el.closest('.q')) el.value=d.text[id]; });
       function setChecked(name,vals){ document.querySelectorAll('input[name="'+name+'"]').forEach(function(el){ if(vals.indexOf(el.value)>=0) el.checked=true; }); }
       if(d.radio) Object.keys(d.radio).forEach(function(n){ setChecked(n,[d.radio[n]]); });
       if(d.check) Object.keys(d.check).forEach(function(n){ setChecked(n,d.check[n]); });
@@ -994,7 +995,7 @@
       return true;
     }catch(e){ return false; }
   }
-  function clearState(){ try{ localStorage.removeItem(STORE_KEY); }catch(e){} }
+  function clearState(){ try{ localStorage.removeItem(STORE_KEY); localStorage.removeItem(STORE_KEY+'_view'); }catch(e){} }
 
   document.addEventListener('change',function(){refreshFollowups();updateProgress();saveState();});
   // 文字格可能是“填了才显示”的触发题，打字时也重算显示条件
@@ -1021,7 +1022,7 @@
 
   /* ----- generate flow ----- */
   function clickGenerate(){
-    var miss=getMissing();
+    var miss=planningBrief ? [] : getMissing();
     document.getElementById('output').classList.remove('show');
     if(miss.length){ showWarn(miss); }
     else { hideWarn(); doGenerate(); }
@@ -1056,6 +1057,6 @@
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done).catch(fb);}else{fb();}
   }
 </script>
-<script>zhiquCopyNotice();</script>
+<script>zhiquCopyNotice(); zhiquPlanningIntake();</script>
 </body>
 </html>

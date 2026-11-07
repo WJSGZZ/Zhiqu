@@ -37,6 +37,12 @@ class PersonaTests(unittest.TestCase):
             self.assertFalse((root/'profile.txt').exists())
             self.assertTrue(data['未填的必答题'])
 
+    def test_old_section_location_only_applies_to_its_frozen_form(self):
+        data=read(SKILLS/'zhiqu-grad/examples/2028-YJ-S02/profile.json')
+        questions=questionnaire_questions(SKILLS.parent/'grad.html')
+        data['form']='new-form'
+        self.assertIn('worry：章节与问卷不同',profile_errors(data,questions,'grad'))
+
     def test_unknown_question_changed_wording_and_empty_answers_are_rejected(self):
         root=SKILLS/'zhiqu-grad/examples/2028-YJ-S02'
         questions=questionnaire_questions(SKILLS.parent/'grad.html')

@@ -41,6 +41,16 @@ body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-heigh
 
 /* ---- 每一节 ---- */
 .timeline{margin-top:28px;}
+[data-planning-intake]{margin:18px 0 24px;}
+.intake-options{display:flex;gap:8px;flex-wrap:wrap;}
+.intake-options button{cursor:pointer;font:inherit;color:var(--green-deep);border:1px solid var(--line-strong);background:var(--card);border-radius:var(--r-ctl);padding:9px 18px;}
+.intake-options button[aria-pressed=true]{background:var(--green-deep);border-color:var(--green-deep);color:var(--card);}
+.intake-options button:focus-visible{outline:2px solid var(--green);outline-offset:3px;}
+[data-planning-intake] p{margin:9px 0 0;color:var(--ink-soft);font-size:14px;}
+.intake-brief .section:not(:has([data-intake-core])),
+.intake-brief .followup:not(:has([data-intake-core])),
+.intake-brief .q:not([data-intake-core]),.intake-brief .prog,
+.intake-brief .badge,.intake-brief .section .sec-why,.intake-brief .intro{display:none;}
 .section{margin:0 0 22px;}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:32px 34px 30px;}
 .card:focus-within{border-color:var(--green-line);}

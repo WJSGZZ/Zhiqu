@@ -127,7 +127,16 @@
     return el.hasAttribute('data-show-when')&&!condOn(el.getAttribute('data-show-when'));
   }
   function isFollowup(el){ return el.classList.contains('followup')&&el.hasAttribute('data-when'); }
+  var planningBrief=false;
   function refreshConditions(){
+    // A collapsed view keeps the full draft. Only a changed answer to a real
+    // branching question should clear its dependent fields.
+    if(!planningBrief){ refreshBranchAnswers(); return; }
+    document.body.classList.remove('intake-brief');
+    try { refreshBranchAnswers(); }
+    finally { document.body.classList.add('intake-brief'); }
+  }
+  function refreshBranchAnswers(){
     var els=document.querySelectorAll('[data-hide-when],[data-show-when],.followup[data-when]');
     for(var pass=0;pass<10;pass++){
       var changed=false;
@@ -149,6 +158,51 @@
   }
   function applyStageVisibility(){ refreshConditions(); }
 
+  function zhiquPlanningIntake(){
+    var panel=document.querySelector('[data-planning-intake]');
+    if(!panel) return;
+    var kind=document.body.getAttribute('data-profile-kind');
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','填写方式');
+    var options=document.createElement('div');
+    options.className='intake-options';
+    var hint=document.createElement('p');
+    hint.setAttribute('aria-live','polite');
+    var modes=[['brief','先答几题'],['full','完整问卷']];
+    var buttons=modes.map(function(mode){
+      var button=document.createElement('button');
+      button.type='button';
+      button.textContent=mode[1];
+      button.addEventListener('click',function(){ select(mode[0]); });
+      options.appendChild(button);
+      return button;
+    });
+    panel.append(options,hint);
+
+    function select(mode){
+      copyRevision++;
+      planningBrief=mode==='brief';
+      document.body.classList.toggle('intake-brief',planningBrief);
+      buttons.forEach(function(btn,i){ btn.setAttribute('aria-pressed',String(modes[i][0]===mode)); });
+      hint.textContent=planningBrief
+        ? '想到多少就填多少，复制时只带上这里的题。' + (kind==='grad'?'已有目标学校或录取？可以切到完整问卷。':'已有目标岗位或 offer？可以切到完整问卷。')
+        : '按自己的情况填写，拿不准的题可以跳过。切换填写方式会保留已填内容。';
+      hideWarn();
+      document.getElementById('output').classList.remove('show');
+      document.getElementById('summary').value='';
+      document.getElementById('copyDone').classList.remove('show');
+      updateProgress();
+      try { localStorage.setItem(STORE_KEY+'_view',mode); } catch(e){}
+    }
+    var mode=hadSaved?'full':'brief';
+    try {
+      var saved=localStorage.getItem(STORE_KEY+'_view');
+      if(saved==='full'||saved==='brief') mode=saved;
+    } catch(e){}
+    var requested=new URLSearchParams(location.search).get('view');
+    select(requested==='full'||requested==='brief'?requested:mode);
+  }
+
   /* ===== 复制我的画像：一个包含题目原文的 JSON =====
      只输出 JSON，供人和工具读取、存档与按题比较。
      form 是题目结构的指纹：题目或选项一改，指纹就变，旧答卷能对上旧题。编号由顾问登记时给，网页不生成。 */
@@ -156,7 +210,7 @@
     var keys=[];
     document.querySelectorAll('.section').forEach(function(sec){keys.push('section='+secTitle(sec));});
     document.querySelectorAll('.q').forEach(function(q){
-      keys.push('q='+q.getAttribute('data-profile-id')+'='+zhiquQuestionText(q)+(q.classList.contains('req')?':required':':optional'));
+      keys.push('q='+q.getAttribute('data-profile-id')+'='+zhiquQuestionText(q)+(q.classList.contains('req')?':required':':optional')+(q.getAttribute('data-intake-core')!==null?':brief':''));
     });
     document.querySelectorAll('input,textarea,select').forEach(function(el){
       if(el.id==='summary') return;
@@ -240,7 +294,8 @@
   }
   function zhiquProfile(kind){
     var labels={gaokao:'高考志愿',grad:'读研',career:'求职'};
-    var profile={zhiqu:kind,schema:1,'问卷':'知衢 · '+labels[kind]+' · 自我盘点',form:zhiquFormHash(),filled_at:localStamp(),sections:[],rank:typeof rankOrder!=='undefined'?rankOrder.slice():[],derived:{},collapsed:[],counts:{visible:0,answered:0}};
+    var profile={zhiqu:kind,schema:1,'问卷':'知衢 · '+labels[kind]+' · 自我盘点',form:zhiquFormHash(),filled_at:localStamp(),sections:[],rank:!planningBrief&&typeof rankOrder!=='undefined'?rankOrder.slice():[],derived:{},collapsed:[],counts:{visible:0,answered:0}};
+    if(planningBrief) profile.intake_mode='brief';
     document.querySelectorAll('.section').forEach(function(sec){
       var section={title:secTitle(sec),items:[]};
       sec.querySelectorAll('.q').forEach(function(q){
@@ -323,21 +378,30 @@
       button.addEventListener('click',function(){zhiquCopy(zhiquProfile(document.body.getAttribute('data-profile-kind')),true);});note.appendChild(button);
     }else note.textContent='尚未配置接收人公钥，复制的是未加密画像';
   }
+  var copyRevision=0;
+  var clipboardWrite=Promise.resolve();
   async function zhiquCopy(profile,plain){
+    var revision=++copyRevision;
     var msg=document.getElementById('copyDone'),out=document.getElementById('output'),ta=document.getElementById('summary');
     try{
       await zhiquSeal(profile);
       var full=JSON.stringify(profile,null,2),recipient=zhiquRecipient();
       if(recipient&&!plain)full=await zhiquEncrypt(full,recipient);
+      if(revision!==copyRevision) return null;
       out.classList.remove('show');ta.value=full;
       var done=function(){msg.textContent='已复制 ✓ 直接粘贴发回去就行';msg.classList.add('show');zhiquCopyFresh=true;};
       var fail=function(){msg.textContent='没能自动复制，请长按全选复制';msg.classList.add('show');out.classList.add('show');out.scrollIntoView({block:'start'});};
       if(navigator.clipboard&&navigator.clipboard.writeText){
-        try{await navigator.clipboard.writeText(full);done();}
-        catch(e){fail();}
+        var write=clipboardWrite.then(function(){
+          if(revision===copyRevision) return navigator.clipboard.writeText(full);
+        });
+        clipboardWrite=write.catch(function(){});
+        try { await write; if(revision===copyRevision) done(); }
+        catch(e){ if(revision===copyRevision) fail(); }
       }else fail();
       return full;
     }catch(e){
+      if(revision!==copyRevision) return null;
       // Never silently send cleartext when encryption was selected.
       ta.value='';out.classList.remove('show');msg.textContent='未能生成画像，请使用支持安全加密的最新版浏览器并重试。';msg.classList.add('show');
       return null;

@@ -58,7 +58,7 @@ def check(paths):
         for path in paths:
             for width in WIDTHS:
                 page = browser.new_page(viewport={'width': width, 'height': 900})
-                page.goto(Path(path).resolve().as_uri())
+                page.goto(Path(path).resolve().as_uri() + '?view=full')
                 for msg in page.evaluate(PROBE, MIN_GAP):
                     problems.append(f'{Path(path).name} @{width}px  {msg}')
                 page.close()

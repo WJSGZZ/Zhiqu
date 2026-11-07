@@ -63,6 +63,14 @@ def questionnaire_questions(path):
     return parser.questions
 
 
+# Frozen public examples were answered before worry moved to the opening section.
+# Validate those snapshots against their original form, including their section.
+FORM_SECTION_HISTORY = {
+    ('grad', '8bcf0611', 'worry'): '心里话',
+    ('career', 'ab439b1f', 'worry'): '心里话',
+}
+
+
 def profile_errors(data,questions,kind):
     errors=[]
     if not isinstance(data,dict):return ['画像须为 JSON 对象']
@@ -83,7 +91,8 @@ def profile_errors(data,questions,kind):
             if qid in seen:errors.append('重复作答：'+qid)
             seen.add(qid)
             if item.get('q')!=q['q']:errors.append(qid+'：题干与问卷原文不同')
-            if section.get('title')!=q['section']:errors.append(qid+'：章节与问卷不同')
+            expected_section=FORM_SECTION_HISTORY.get((kind,data.get('form'),qid),q['section'])
+            if section.get('title')!=expected_section:errors.append(qid+'：章节与问卷不同')
             if item.get('a') in (None,'',[],{}):errors.append(qid+'：空作答应记缺项')
     for section in data['sections']:
         if not isinstance(section,dict) or not isinstance(section.get('items'),list):continue
