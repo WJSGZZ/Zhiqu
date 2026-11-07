@@ -295,7 +295,7 @@
   function zhiquProfile(kind){
     var labels={gaokao:'高考志愿',grad:'读研',career:'求职'};
     var profile={zhiqu:kind,schema:1,'问卷':'知衢 · '+labels[kind]+' · 自我盘点',form:zhiquFormHash(),filled_at:localStamp(),sections:[],rank:!planningBrief&&typeof rankOrder!=='undefined'?rankOrder.slice():[],derived:{},collapsed:[],counts:{visible:0,answered:0}};
-    if(planningBrief) profile.intake_mode='brief';
+    if(kind==='grad'||kind==='career') profile.intake_mode=planningBrief?'brief':'full';
     document.querySelectorAll('.section').forEach(function(sec){
       var section={title:secTitle(sec),items:[]};
       sec.querySelectorAll('.q').forEach(function(q){
