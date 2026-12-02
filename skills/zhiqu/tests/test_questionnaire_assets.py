@@ -353,7 +353,8 @@ class QuestionnaireAssets(unittest.TestCase):
 
     def test_three_questionnaires_share_one_skeleton(self):
         # 三份问卷同一套骨架，只换内容：标题区四件、说明卡三句、同样的漏答提示和“选填”写法。
-        last = '<p><span class="how">最后一步</span>点“复制我的画像”，发给帮你做规划的人。</p>'
+        # 两种用法都要讲到：发给帮你规划的人，或自己粘贴给 AI 助手。
+        last = '<p><span class="how">最后一步</span>点“复制我的画像”，发给帮你规划的人。自己用 AI 分析，就点按钮下方的“复制未加密版本”，粘贴给 AI 助手。</p>'
         shared = {}
         for name in PAGES:
             with self.subTest(name=name):
@@ -376,7 +377,10 @@ class QuestionnaireAssets(unittest.TestCase):
                 shared.setdefault('warn', set()).add(re.sub(r'\s+', ' ', warn))
                 shared.setdefault('msg', set()).add(msg)
                 for body in re.findall(r'<section class="section"[^>]*>(.*?)</section>', raw, re.S):
-                    self.assertEqual(body.count('class="sec-why"'), 1)
+                    # 节说明最多一句；题目自己说得清的节不写。
+                    self.assertLessEqual(body.count('class="sec-why"'), 1)
+                    for why in re.findall(r'<p class="sec-why">([^<]*)</p>', body):
+                        self.assertLessEqual(len(re.findall(r'[。！？]', why)), 1, why)
                 for label in re.findall(r'class="q-label"[^>]*>(.*?)</div>', raw, re.S):
                     plain = re.sub(r'<span class="opt-note">[^<]*</span>', '', label)
                     self.assertNotRegex(plain, r'（[^（）]*选填[^（）]*）\s*$', label)

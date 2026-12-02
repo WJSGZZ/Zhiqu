@@ -6,7 +6,7 @@
 <title>高考志愿 · 自我盘点</title>
 <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.7/lunar.js" defer></script>
 <link rel="icon" type="image/png" href="assets/logo-192.png">
-<link rel="stylesheet" href="assets/questionnaire.css?v=20261202b">
+<link rel="stylesheet" href="assets/questionnaire.css?v=20261203a">
 </head>
 <body data-profile-kind="gaokao">
 
@@ -27,7 +27,7 @@
     <p class="lede">先说清你在乎什么，再拿分数去对照学校。</p>
     <p>比如分数相同的两个人，一个看重城市，一个看重专业，该报的学校并不一样。</p>
     <hr class="rule">
-    <p><span class="how">最后一步</span>点“复制我的画像”，发给帮你做规划的人。</p>
+    <p><span class="how">最后一步</span>点“复制我的画像”，发给帮你规划的人。自己用 AI 分析，就点按钮下方的“复制未加密版本”，粘贴给 AI 助手。</p>
   </div>
 
   <div class="timeline">
@@ -35,17 +35,17 @@
     <!-- ===== 1 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge">一</div><div class="sec-title">你的分数坐标</div></div>
-      <p class="sec-why">同样是 560 分，今年和去年能上的学校可能差出一大截。分数随试题难易浮动，位次不会：全省第两万名，每年都在差不多的位置。所以这一节最要紧的是位次。</p>
+      <p class="sec-why">位次比分数更要紧：分数每年随试题难易浮动，位次更稳。</p>
 
       <div data-profile-id="name" class="q"><div class="q-label">怎么称呼你？<span class="opt-note">（选填）</span></div>
         <input type="text" id="name" placeholder="例如：小林"></div>
 
       <div data-profile-id="filler" class="q req"><div class="q-label">这份问卷是谁在填？</div>
         <div class="opts"><label class="opt"><input type="radio" name="filler" value="考生本人"><span class="box">考生本人</span></label><label class="opt"><input type="radio" name="filler" value="家长代填"><span class="box">家长代填</span></label><label class="opt"><input type="radio" name="filler" value="考生和家长一起"><span class="box">考生和家长一起</span></label></div>
-        <p class="hint">家长代填也没关系，只是有些题（兴趣、性格、心里话）最好让孩子自己来答；代填的部分，我们会当作“家长眼中的孩子”来读。</p></div>
+        <p class="hint">兴趣、性格和心里话最好让孩子自己答；家长代填的部分，会按“家长眼中的孩子”来读。</p></div>
       <div class="followup" data-when="filler=家长代填"><span class="ftag">追问</span><div data-profile-id="child_review" class="q"><div class="q-label">孩子本人看过这些回答吗？</div><div class="opts stack"><label class="opt"><input type="radio" name="child_review" value="看过认可"><span class="box">看过认可</span></label><label class="opt"><input type="radio" name="child_review" value="看过有不同意见"><span class="box">看过有不同意见</span></label><label class="opt"><input type="radio" name="child_review" value="还没看过"><span class="box">还没看过</span></label></div></div></div>
 
-      <div data-profile-id="sex" class="q"><div class="q-label">性别<span class="opt-note">（选填；只用于军校、警校、航海等招生）</span></div>
+      <div data-profile-id="sex" class="q"><div class="q-label">性别<span class="opt-note">（选填，军校、警校、航海等招生会用到）</span></div>
         <div class="opts">
           <label class="opt"><input type="radio" name="sex" value="男"><span class="box">男</span></label>
           <label class="opt"><input type="radio" name="sex" value="女"><span class="box">女</span></label>
@@ -54,12 +54,12 @@
 
       <div data-profile-id="stage" class="q req"><div class="q-label">你现在处在哪个阶段？</div>
         <div class="opts stack"><label class="opt"><input type="radio" name="stage" value="高一或高二"><span class="box">高一或高二</span></label><label class="opt"><input type="radio" name="stage" value="高三上学期"><span class="box">高三上学期</span></label><label class="opt"><input type="radio" name="stage" value="高三下学期，还没高考"><span class="box">高三下学期，还没高考</span></label><label class="opt"><input type="radio" name="stage" value="已考完，正在估分、等出分"><span class="box">已考完，正在估分、等出分</span></label><label class="opt"><input type="radio" name="stage" value="已经出分"><span class="box">已经出分</span></label></div>
-        <p class="hint">招飞、军校、综合评价、强基计划、高校专项、港校申请等，多数在出分前就截止报名。知道你在哪个阶段，才能提醒哪些路还开着。</p></div>
+        <p class="hint">招飞、军校、综合评价、强基计划、高校专项、港校申请等，多数在出分前就截止报名。</p></div>
       <p class="stage-note" data-show-when="stage=高一或高二">高一、高二还没有高考分数，和分数、填报技巧有关的题已经收起来了，到高三再回来补。现在把选科、兴趣和目标想清楚最有用。</p>
 
       <div data-profile-id="gk_year" class="q req"><div class="q-label">参加哪一年的高考？</div>
         <input type="number" id="gk_year" placeholder="例如：2027"></div>
-      <div data-profile-id="exam_path" class="q req"><div class="q-label">你按哪类考生报考？</div><div class="opts stack"><label class="opt"><input type="radio" name="exam_path" value="普通类"><span class="box">普通类</span></label><label class="opt"><input type="radio" name="exam_path" value="艺术类"><span class="box">艺术类</span></label><label class="opt"><input type="radio" name="exam_path" value="体育类"><span class="box">体育类</span></label><label class="opt"><input type="radio" name="exam_path" value="高职分类考试"><span class="box">高职分类考试</span></label><label class="opt"><input type="radio" name="exam_path" value="港澳台侨联考"><span class="box">港澳台侨联考</span></label><label class="opt"><input type="radio" name="exam_path" value="不清楚"><span class="box">不清楚</span></label></div></div><div class="followup" data-when="exam_path=艺术类|体育类|高职分类考试|港澳台侨联考"><span class="ftag">追问</span><p class="hint">本问卷按普通类设计。其他路径要按对应批次、科类核对，不能直接套普通类模型。</p><div data-profile-id="path_category" class="q"><div class="q-label">对应路径的类别与成绩</div><label for="path_category">艺术专业类别、体育专项、高职考试类型或联考类别</label><input type="text" id="path_category"><label for="path_score">统考或专项成绩、总分与计分口径</label><input type="text" id="path_score"></div></div>
+      <div data-profile-id="exam_path" class="q req"><div class="q-label">你按哪类考生报考？</div><div class="opts stack"><label class="opt"><input type="radio" name="exam_path" value="普通类"><span class="box">普通类</span></label><label class="opt"><input type="radio" name="exam_path" value="艺术类"><span class="box">艺术类</span></label><label class="opt"><input type="radio" name="exam_path" value="体育类"><span class="box">体育类</span></label><label class="opt"><input type="radio" name="exam_path" value="高职分类考试"><span class="box">高职分类考试</span></label><label class="opt"><input type="radio" name="exam_path" value="港澳台侨联考"><span class="box">港澳台侨联考</span></label><label class="opt"><input type="radio" name="exam_path" value="不清楚"><span class="box">不清楚</span></label></div></div><div class="followup" data-when="exam_path=艺术类|体育类|高职分类考试|港澳台侨联考"><span class="ftag">追问</span><p class="hint">问卷按普通类设计；其他类别在下面补充类别和成绩。</p><div data-profile-id="path_category" class="q"><div class="q-label">对应路径的类别与成绩</div><label for="path_category">艺术专业类别、体育专项、高职考试类型或联考类别</label><input type="text" id="path_category"><label for="path_score">统考或专项成绩、总分与计分口径</label><input type="text" id="path_score"></div></div>
 
       <div data-profile-id="attempt" class="q req" data-hide-when="stage=高一或高二"><div class="q-label">这是第几次参加高考？</div>
         <div class="opts"><label class="opt"><input type="radio" name="attempt" value="第一次"><span class="box">第一次</span></label><label class="opt"><input type="radio" name="attempt" value="复读（之前参加过高考）"><span class="box">复读（之前参加过高考）</span></label></div></div>
@@ -67,7 +67,7 @@
         <span class="ftag">追问</span>
         <div data-profile-id="last_try" class="q"><div class="q-label">上一次的分数、全省位次和录取结果<span class="opt-note">（选填）</span></div>
           <input type="text" id="last_try" placeholder="例如：512 分，位次 15.9 万"></div>
-        <p class="hint">复读生最容易高估分数的涨幅：看位次才准。上一次的情况也决定这次能承受多大的风险。</p>
+        <p class="hint">两年的分数不好直接比，请写上位次。</p>
       </div>
 
       <div data-profile-id="province" class="q req"><div class="q-label">你是哪个省（市/自治区）的考生？</div>
@@ -77,7 +77,7 @@
       <div data-profile-id="score" class="q req" data-label="② 高考分与全省位次" data-show-when="stage=已经出分"><div class="pair">
         <div><div id="score-label" class="q-label">高考总分（投档分）</div><input data-profile-label="高考分（投档分）" type="number" id="score" aria-labelledby="score-label" placeholder="例如：560"></div>
         <div><div id="rank-label" class="q-label">全省位次</div><input data-profile-label="全省位次" type="number" id="rank" aria-labelledby="rank-label" placeholder="例如：15000"></div>
-      </div><p class="hint">总分含政策加分。不知道位次？拿你省的"一分一段表"按分数一查就有。还没出分也没关系，能填多少填多少。</p></div>
+      </div><p class="hint">总分含政策加分。位次可以在本省“一分一段表”里按分数查。没出分就先空着。</p></div>
       <div data-profile-id="bonus" class="q" data-show-when="stage=已经出分"><div class="q-label">政策加分<span class="opt-note">（选填）</span></div><div class="opts"><label class="opt"><input type="radio" name="bonus" value="无"><span class="box">无</span></label><label class="opt"><input type="radio" name="bonus" value="有"><span class="box">有</span></label><label class="opt"><input type="radio" name="bonus" value="不想说"><span class="box">不想说</span></label></div><div class="followup" data-when="bonus=有"><span class="ftag">追问</span><div data-profile-id="bonus_type" class="q"><div class="q-label">加分类型、分值与适用范围</div><label for="bonus_type">加分类型</label><input type="text" id="bonus_type"><label for="bonus_points">加分分值</label><input type="number" id="bonus_points"><div class="opts stack"><label class="opt"><input type="radio" name="bonus_scope" value="全部院校"><span class="box">全部院校</span></label><label class="opt"><input type="radio" name="bonus_scope" value="仅本省属院校"><span class="box">仅本省属院校</span></label><label class="opt"><input type="radio" name="bonus_scope" value="仅专项"><span class="box">仅专项</span></label><label class="opt"><input type="radio" name="bonus_scope" value="不清楚"><span class="box">不清楚</span></label></div><label for="raw_score">不含加分的高考分数</label><input type="number" id="raw_score"></div></div></div>
       <div data-show-when="stage=高三上学期|高三下学期，还没高考|已考完，正在估分、等出分"><div data-profile-id="estimate_low" class="q"><div class="q-label">未出分时的估分范围与联考位次（能填多少填多少）</div><div class="pair"><label for="estimate_low">估分最低</label><input type="number" id="estimate_low"><label for="estimate_high">估分最高</label><input type="number" id="estimate_high"></div><label for="joint_ranks">最近几次省/市联考名次、参考人数或换算省位次</label><input type="text" id="joint_ranks"><div class="pair"><label for="joint_best">最好一次位次</label><input type="number" id="joint_best"><label for="joint_worst">最差一次位次</label><input type="number" id="joint_worst"></div></div></div>
 
@@ -90,7 +90,7 @@
           <label class="opt"><input type="radio" name="kelei" value="不清楚"><span class="box">不太清楚</span></label>
         </div>
         <div data-hide-when="kelei=传统理科|传统文科"><input data-profile-label="具体选科组合" type="text" id="subjects" placeholder="例如：物理+化学+生物"></div>
-        <p class="hint">选科直接决定你能报哪些专业，很多专业必选物理或化学。</p></div>
+        </div>
 
       <div data-profile-id="tier" class="q req" data-show-when="stage=高三上学期|高三下学期，还没高考|已考完，正在估分、等出分"><div class="q-label">你的分数大致落在哪一档？</div>
         <div class="opts">
@@ -106,17 +106,17 @@
         <span class="ftag">追问 · 专科段</span>
         <div data-profile-id="zsb" class="q"><div class="q-label">读专科后，打算专升本吗？</div>
           <div class="opts"><label class="opt"><input type="radio" name="zsb" value="打算"><span class="box">打算</span></label><label class="opt"><input type="radio" name="zsb" value="不打算"><span class="box">不打算，想直接就业</span></label><label class="opt"><input type="radio" name="zsb" value="还没想好"><span class="box">还没想好</span></label></div>
-          <p class="hint">专升本通常按专科学校所在省组织，能报的本科专业和次数由该省决定，所以专科学校在哪个省会影响以后的路。</p></div>
+          </div>
 
       </div>
 
-      <div data-profile-id="xk_rank" class="q"><div class="q-label">学考和年级排名<span class="opt-note">（选填）</span></div><label for="xk_rank">学考等级与在校排名</label><input type="text" id="xk_rank"></div><div data-show-when="stage=已经出分"><div data-profile-id="chinese_score" class="q"><div class="q-label">各科成绩<span class="opt-note">（选填；按实际科目填写）</span></div><div class="pair"><label for="chinese_score">语文</label><input type="number" id="chinese_score"><label for="math_score">数学</label><input type="number" id="math_score"></div><div class="pair"><label for="english_score">外语（不限英语）</label><input type="number" id="english_score"><label for="first_subject_score">首选科目及分数</label><input type="text" id="first_subject_score"></div><div class="pair"><label for="second_subject_score">再选第一科及分数</label><input type="text" id="second_subject_score"><label for="third_subject_score">再选第二科及分数</label><input type="text" id="third_subject_score"></div><p class="hint">3+3 或传统文理科按实际科目填，标明科目名称、原始分或赋分。不适用的格子可留空。</p></div></div>
+      <div data-profile-id="xk_rank" class="q"><div class="q-label">学考和年级排名<span class="opt-note">（选填）</span></div><label for="xk_rank">学考等级与在校排名</label><input type="text" id="xk_rank"></div><div data-show-when="stage=已经出分"><div data-profile-id="chinese_score" class="q"><div class="q-label">各科成绩<span class="opt-note">（选填；按实际科目填写）</span></div><div class="pair"><label for="chinese_score">语文</label><input type="number" id="chinese_score"><label for="math_score">数学</label><input type="number" id="math_score"></div><div class="pair"><label for="english_score">外语（不限英语）</label><input type="number" id="english_score"><label for="first_subject_score">首选科目及分数</label><input type="text" id="first_subject_score"></div><div class="pair"><label for="second_subject_score">再选第一科及分数</label><input type="text" id="second_subject_score"><label for="third_subject_score">再选第二科及分数</label><input type="text" id="third_subject_score"></div><p class="hint">按实际科目填，写明科目名和原始分或赋分。</p></div></div>
     </div></section>
 
     <!-- ===== 2 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge">二</div><div class="sec-title">你的根本目标</div></div>
-      <p class="sec-why">毕业后想就业、考研、考公还是出国，决定了该看学校的哪一面：就业看行业认可和实习资源，考研看学科实力和保研率，考公看专业能报多少岗位。还没想好也没关系，写下现在的倾向就行。</p>
+      <p class="sec-why">没想好就写现在的倾向。</p>
 
       <div data-profile-id="goal" class="q req"><div class="q-label">毕业之后的第一意向是什么？</div>
         <div class="opts stack">
@@ -172,12 +172,12 @@
             <label class="opt"><input type="checkbox" name="ky_why" value="暂缓就业"><span class="box">暂缓就业</span></label>
             <label class="opt"><input type="checkbox" name="ky_why" value="提升出身平台"><span class="box">提升出身平台</span></label>
           </div></div>
-        <div data-profile-id="ky_tuimian" class="q req"><div class="q-label">本科院校有没有"推免（保研）资格"会影响保研，你在意吗？</div>
+        <div data-profile-id="ky_tuimian" class="q req"><div class="q-label">在意本科学校有没有推免（保研）资格吗？</div>
           <div class="opts">
             <label class="opt"><input type="radio" name="ky_tuimian" value="很在意"><span class="box">很在意</span></label>
             <label class="opt"><input type="radio" name="ky_tuimian" value="一般"><span class="box">一般</span></label>
             <label class="opt"><input type="radio" name="ky_tuimian" value="不太懂"><span class="box">不太懂</span></label>
-          </div><p class="hint">没有推免资格的学校，四年后只能考研、不能保研，这是两条难度差很大的路。</p></div>
+          </div><p class="hint">没有推免资格的学校，毕业时不能保研，只能考研。</p></div>
       </div>
 
       <!-- 保研 -->
@@ -206,12 +206,12 @@
             <label class="opt"><input type="checkbox" name="gk_dir" value="教师编"><span class="box">教师编</span></label>
             <label class="opt"><input type="checkbox" name="gk_dir" value="还没定"><span class="box">还没定</span></label>
           </div></div>
-        <div data-profile-id="gk_xuandiao" class="q req"><div class="q-label">部分"选调生"只面向特定院校/专业的应届生，你在意院校在不在选调名单里吗？</div>
+        <div data-profile-id="gk_xuandiao" class="q req"><div class="q-label">在意学校在不在选调生名单里吗？</div>
           <div class="opts">
             <label class="opt"><input type="radio" name="gk_xuandiao" value="很在意"><span class="box">很在意</span></label>
             <label class="opt"><input type="radio" name="gk_xuandiao" value="一般"><span class="box">一般</span></label>
             <label class="opt"><input type="radio" name="gk_xuandiao" value="不了解"><span class="box">不了解</span></label>
-          </div><p class="hint">很多省份的定向选调，只认特定高校名单，这会直接影响"该报哪所学校"。</p></div>
+          </div><p class="hint">不少省份的定向选调，只招名单内高校的应届生。</p></div>
         <div data-profile-id="gk_province_state" class="q"><div class="q-label">想在哪个省考公？（填 1—2 个，或选还没定）</div><div class="opts"><label class="opt"><input type="radio" name="gk_province_state" value="有目标省份"><span class="box">有目标省份</span></label><label class="opt"><input type="radio" name="gk_province_state" value="还没定"><span class="box">还没定</span></label></div><div class="followup" data-when="gk_province_state=有目标省份"><span class="ftag">追问</span><div data-profile-id="gk_provinces" class="q"><div class="q-label">目标省份</div><label for="gk_provinces">最多两个省</label><input type="text" id="gk_provinces"></div></div></div>
       </div>
 
@@ -229,7 +229,7 @@
             <label class="opt"><input type="checkbox" name="ab_country" value="日韩"><span class="box">日韩</span></label>
             <label class="opt"><input type="checkbox" name="ab_country" value="还没定"><span class="box">还没定</span></label>
           </div></div>
-        <div data-profile-id="ab_budget" class="q"><div class="q-label">留学费用不低，家庭预算大致？</div>
+        <div data-profile-id="ab_budget" class="q"><div class="q-label">出国留学，家里预算大概多少？</div>
           <div class="opts stack">
             <label class="opt"><input type="radio" name="ab_budget" value="比较充足"><span class="box">比较充足</span></label>
             <label class="opt"><input type="radio" name="ab_budget" value="需规划/争取奖学金"><span class="box">需要规划 / 争取奖学金</span></label>
@@ -318,7 +318,7 @@
     <!-- ===== 3 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge">三</div><div class="sec-title">专业：想学什么，绝不学什么</div></div>
-      <p class="sec-why">专业的名字常和学的内容对不上：“信息与计算科学”主要学数学，“生物医学工程”其实是工科。这一节问你想学什么、绝对不学什么，后面会拿各校的培养方案逐一核对。</p>
+      <p class="sec-why">专业名常和实际学的不一样，比如“信息与计算科学”主要学数学。</p>
 
       <div data-profile-id="majorclear" class="q req"><div class="q-label">你心里对"读什么专业"，有多明确？</div>
         <div class="opts">
@@ -381,8 +381,8 @@
       <div data-profile-id="interest_try" class="q"><div class="q-label">为了感兴趣的方向，你实际做过什么？<span class="opt-note">（可多选）</span></div>
         <div class="opts stack"><label class="opt"><input type="checkbox" name="interest_try" value="上过相关的课或讲座"><span class="box">上过相关的课或讲座</span></label><label class="opt"><input type="checkbox" name="interest_try" value="读过这方面的书"><span class="box">读过这方面的书</span></label><label class="opt"><input type="checkbox" name="interest_try" value="参加过相关竞赛"><span class="box">参加过相关竞赛</span></label><label class="opt"><input type="checkbox" name="interest_try" value="做过小项目或作品"><span class="box">做过小项目或作品</span></label><label class="opt"><input type="checkbox" name="interest_try" value="参加过大学的营地或开放日"><span class="box">参加过大学的营地或开放日</span></label><label class="opt"><input type="checkbox" name="interest_try" value="和这一行的人聊过"><span class="box">和这一行的人聊过</span></label><label class="opt"><input type="checkbox" name="interest_try" value="还没有实际接触过"><span class="box">还没有实际接触过</span></label></div>
         <div data-show-when="interest_try=上过相关的课或讲座|读过这方面的书|参加过相关竞赛|做过小项目或作品|参加过大学的营地或开放日|和这一行的人聊过"><input data-profile-label="实践经历补充" type="text" id="interest_try_note" placeholder="例如：参加过机器人社"></div>
-        <p class="hint">“喜欢”要经得起试一试。做过、并且还想继续做的方向，比只是听起来不错的方向可靠得多；还没接触过也没关系，报告会给你低成本的试法。</p></div>
-      <div data-profile-id="major_no" class="q"><div class="q-label">明确不想读哪些专业？<span class="opt-note">（选填，可多选）</span></div><div class="opts stack"><label class="opt"><input type="checkbox" name="major_no" value="计算机/软件/人工智能"><span class="box">计算机/软件/人工智能</span></label><label class="opt"><input type="checkbox" name="major_no" value="电子信息/通信"><span class="box">电子信息/通信</span></label><label class="opt"><input type="checkbox" name="major_no" value="自动化/机器人"><span class="box">自动化/机器人</span></label><label class="opt"><input type="checkbox" name="major_no" value="机械/能源/航空航天"><span class="box">机械/能源/航空航天</span></label><label class="opt"><input type="checkbox" name="major_no" value="电气工程"><span class="box">电气工程</span></label><label class="opt"><input type="checkbox" name="major_no" value="土木/建筑"><span class="box">土木/建筑</span></label><label class="opt"><input type="checkbox" name="major_no" value="材料/化工"><span class="box">材料/化工</span></label><label class="opt"><input type="checkbox" name="major_no" value="数学/物理/统计"><span class="box">数学/物理/统计</span></label><label class="opt"><input type="checkbox" name="major_no" value="经济/金融/财会"><span class="box">经济/金融/财会</span></label><label class="opt"><input type="checkbox" name="major_no" value="临床医学/口腔/中医"><span class="box">临床医学/口腔/中医</span></label><label class="opt"><input type="checkbox" name="major_no" value="药学/护理/医技"><span class="box">药学/护理/医技</span></label><label class="opt"><input type="checkbox" name="major_no" value="法学"><span class="box">法学</span></label><label class="opt"><input type="checkbox" name="major_no" value="师范/教育"><span class="box">师范/教育</span></label><label class="opt"><input type="checkbox" name="major_no" value="中文/新闻传播"><span class="box">中文/新闻传播</span></label><label class="opt"><input type="checkbox" name="major_no" value="外语"><span class="box">外语</span></label><label class="opt"><input type="checkbox" name="major_no" value="心理学"><span class="box">心理学</span></label><label class="opt"><input type="checkbox" name="major_no" value="设计/艺术"><span class="box">设计/艺术</span></label><label class="opt"><input type="checkbox" name="major_no" value="管理/工商"><span class="box">管理/工商</span></label><label class="opt"><input type="checkbox" name="major_no" value="公共管理/政治学"><span class="box">公共管理/政治学</span></label><label class="opt"><input type="checkbox" name="major_no" value="生物/医药/农林"><span class="box">生物/医药/农林</span></label><label class="opt"><input type="checkbox" name="major_no" value="地理/环境/海洋"><span class="box">地理/环境/海洋</span></label><label class="opt"><input type="checkbox" name="major_no" value="历史/哲学/社科"><span class="box">历史/哲学/社科</span></label><label class="opt"><input type="checkbox" name="major_no" value="其他"><span class="box">其他</span></label><label class="opt"><input type="checkbox" name="major_no" value="没有明确排除"><span class="box">没有明确排除</span></label></div><div data-show-when="major_no=计算机/软件/人工智能|电子信息/通信|自动化/机器人|机械/能源/航空航天|电气工程|土木/建筑|材料/化工|数学/物理/统计|经济/金融/财会|临床医学/口腔/中医|药学/护理/医技|法学|师范/教育|中文/新闻传播|外语|心理学|设计/艺术|管理/工商|公共管理/政治学|生物/医药/农林|地理/环境/海洋|历史/哲学/社科|其他"><label for="majorNo">具体专业或其他补充（选填）</label><input data-profile-label="不想读的具体专业" type="text" id="majorNo"><div class="opts stack"><label class="opt"><input type="radio" name="major_no_hard" value="被调剂到上述专业宁可退档"><span class="box">被调剂到上述专业宁可退档</span></label><label class="opt"><input type="radio" name="major_no_hard" value="只是偏好较低，可再比较"><span class="box">只是偏好较低，可再比较</span></label><label class="opt"><input type="radio" name="major_no_hard" value="不清楚退档后果"><span class="box">不清楚退档后果</span></label></div><p class="hint">宁可退档属于硬底线，需结合退档后果再核对，不会仅凭专业大类直接排除学校。</p></div></div>
+        </div>
+      <div data-profile-id="major_no" class="q"><div class="q-label">明确不想读哪些专业？<span class="opt-note">（选填，可多选）</span></div><div class="opts stack"><label class="opt"><input type="checkbox" name="major_no" value="计算机/软件/人工智能"><span class="box">计算机/软件/人工智能</span></label><label class="opt"><input type="checkbox" name="major_no" value="电子信息/通信"><span class="box">电子信息/通信</span></label><label class="opt"><input type="checkbox" name="major_no" value="自动化/机器人"><span class="box">自动化/机器人</span></label><label class="opt"><input type="checkbox" name="major_no" value="机械/能源/航空航天"><span class="box">机械/能源/航空航天</span></label><label class="opt"><input type="checkbox" name="major_no" value="电气工程"><span class="box">电气工程</span></label><label class="opt"><input type="checkbox" name="major_no" value="土木/建筑"><span class="box">土木/建筑</span></label><label class="opt"><input type="checkbox" name="major_no" value="材料/化工"><span class="box">材料/化工</span></label><label class="opt"><input type="checkbox" name="major_no" value="数学/物理/统计"><span class="box">数学/物理/统计</span></label><label class="opt"><input type="checkbox" name="major_no" value="经济/金融/财会"><span class="box">经济/金融/财会</span></label><label class="opt"><input type="checkbox" name="major_no" value="临床医学/口腔/中医"><span class="box">临床医学/口腔/中医</span></label><label class="opt"><input type="checkbox" name="major_no" value="药学/护理/医技"><span class="box">药学/护理/医技</span></label><label class="opt"><input type="checkbox" name="major_no" value="法学"><span class="box">法学</span></label><label class="opt"><input type="checkbox" name="major_no" value="师范/教育"><span class="box">师范/教育</span></label><label class="opt"><input type="checkbox" name="major_no" value="中文/新闻传播"><span class="box">中文/新闻传播</span></label><label class="opt"><input type="checkbox" name="major_no" value="外语"><span class="box">外语</span></label><label class="opt"><input type="checkbox" name="major_no" value="心理学"><span class="box">心理学</span></label><label class="opt"><input type="checkbox" name="major_no" value="设计/艺术"><span class="box">设计/艺术</span></label><label class="opt"><input type="checkbox" name="major_no" value="管理/工商"><span class="box">管理/工商</span></label><label class="opt"><input type="checkbox" name="major_no" value="公共管理/政治学"><span class="box">公共管理/政治学</span></label><label class="opt"><input type="checkbox" name="major_no" value="生物/医药/农林"><span class="box">生物/医药/农林</span></label><label class="opt"><input type="checkbox" name="major_no" value="地理/环境/海洋"><span class="box">地理/环境/海洋</span></label><label class="opt"><input type="checkbox" name="major_no" value="历史/哲学/社科"><span class="box">历史/哲学/社科</span></label><label class="opt"><input type="checkbox" name="major_no" value="其他"><span class="box">其他</span></label><label class="opt"><input type="checkbox" name="major_no" value="没有明确排除"><span class="box">没有明确排除</span></label></div><div data-show-when="major_no=计算机/软件/人工智能|电子信息/通信|自动化/机器人|机械/能源/航空航天|电气工程|土木/建筑|材料/化工|数学/物理/统计|经济/金融/财会|临床医学/口腔/中医|药学/护理/医技|法学|师范/教育|中文/新闻传播|外语|心理学|设计/艺术|管理/工商|公共管理/政治学|生物/医药/农林|地理/环境/海洋|历史/哲学/社科|其他"><label for="majorNo">具体专业或其他补充（选填）</label><input data-profile-label="不想读的具体专业" type="text" id="majorNo"><div class="opts stack"><label class="opt"><input type="radio" name="major_no_hard" value="被调剂到上述专业宁可退档"><span class="box">被调剂到上述专业宁可退档</span></label><label class="opt"><input type="radio" name="major_no_hard" value="只是偏好较低，可再比较"><span class="box">只是偏好较低，可再比较</span></label><label class="opt"><input type="radio" name="major_no_hard" value="不清楚退档后果"><span class="box">不清楚退档后果</span></label></div></div></div>
 
       <div data-profile-id="hotcold" class="q req"><div class="q-label">"专业冷热"和"自己喜欢"，你更偏向？</div>
         <div class="opts stack">
@@ -390,7 +390,7 @@
           <label class="opt"><input type="radio" name="hotcold" value="优先自己喜欢"><span class="box">优先选自己喜欢的</span></label>
           <label class="opt"><input type="radio" name="hotcold" value="想兼顾"><span class="box">想兼顾两者</span></label>
         </div>
-        <p class="hint">热门专业四年后未必还热门。兴趣和能力变得慢，两样都要考虑，不要只看现在什么火。</p></div>
+        </div>
 
       <div data-profile-id="dalei" class="q req"><div class="q-label">能接受"大类招生"吗？<span class="opt-note">（先进大类，大二再分流到具体专业）</span></div>
         <div class="opts">
@@ -426,13 +426,12 @@
           <label class="opt"><input type="radio" name="schoolvsmajor" value="不愿意-专业优先"><span class="box">不愿意，更看重专业</span></label>
           <label class="opt"><input type="radio" name="schoolvsmajor" value="看情况"><span class="box">看情况 / 难取舍</span></label>
         </div>
-        <p class="hint">这道题没有标准答案，按你的真实想法选。</p></div>
+        </div>
     </div></section>
 
     <!-- ===== 4 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge">四</div><div class="sec-title">院校：想上什么样的大学</div></div>
-      <p class="sec-why">学校的名气和某个专业的实力不一定一致：名校也有弱势专业，普通院校也有全国排在前面的专业。这一节问你对学校的要求，排志愿时会和专业放在一起看。</p>
 
       <div data-profile-id="level" class="q req"><div class="q-label">对院校层次，你的最低期望是？</div>
         <div class="opts stack">
@@ -482,9 +481,9 @@
           <label class="opt"><input type="checkbox" name="campus" value="校风/男女比例"><span class="box">校风、男女比例</span></label>
           <label class="opt"><input type="checkbox" name="campus" value="不太在意"><span class="box">不太在意</span></label>
         </div></div>
-      <div data-profile-id="second_chance" class="q"><div class="q-label">进了大学以后，还有往上走的机会：荣誉学院或实验班的二次选拔、转专业、辅修与双学位。你愿意去争取吗？</div>
+      <div data-profile-id="second_chance" class="q"><div class="q-label">进校后，愿意争取荣誉学院或实验班的二次选拔、转专业、辅修与双学位吗？</div>
         <div class="opts"><label class="opt"><input type="radio" name="second_chance" value="愿意，会提前准备"><span class="box">愿意，会提前准备</span></label><label class="opt"><input type="radio" name="second_chance" value="看情况"><span class="box">看情况</span></label><label class="opt"><input type="radio" name="second_chance" value="不太想折腾"><span class="box">不太想折腾</span></label></div>
-        <p class="hint">比如有的学校每年从录取新生里再选一批进荣誉学院单独培养。分数刚够一所学校的普通专业时，这类机会能帮你多一次选择。</p></div>
+        <p class="hint">比如有的学校每年从新生里再选一批进荣誉学院单独培养。</p></div>
 
       <div data-profile-id="public" class="q req"><div class="q-label">即使学费能够承受，仍不考虑哪些学校？（可多选）</div><div class="opts stack"><label class="opt"><input type="checkbox" name="public" value="民办"><span class="box">民办</span></label><label class="opt"><input type="checkbox" name="public" value="中外合作办学"><span class="box">中外合作办学</span></label><label class="opt"><input type="checkbox" name="public" value="独立学院转设校"><span class="box">独立学院转设校</span></label><label class="opt"><input type="checkbox" name="public" value="都可以"><span class="box">都可以</span></label></div></div>
     </div></section>
@@ -492,7 +491,6 @@
     <!-- ===== 5 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge">五</div><div class="sec-title">城市与地域</div></div>
-      <p class="sec-why">在哪座城市读书，影响实习机会、毕业后在哪里工作，往往也影响在哪里安家。这一节问你对地域的要求和顾虑。</p>
 
       <div data-profile-id="leave" class="q req"><div class="q-label">愿意离开本省吗？</div>
         <div class="opts stack">
@@ -551,7 +549,7 @@
     <!-- ===== 6 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge">六</div><div class="sec-title">你是个什么样的人</div></div>
-      <p class="sec-why">这一节不看分数，只看你平时做事的习惯和偏好，用来判断哪些专业和工作更适合你。末尾的八字是可选的传统视角，只作参考，不参与打分；填不填都不影响分析。</p>
+      <p class="sec-why">末尾的八字只作参考，不参与打分和排序。</p>
 
       <div data-profile-id="good" class="q req"><div class="q-label">哪些科目你学起来最不费劲、甚至享受？<span class="opt-note">（可多选）</span></div>
         <div class="opts">
@@ -670,28 +668,28 @@
           <div><div id="birthtime-label" class="minilabel">出生时间（选填）</div><input type="time" id="birthtime" aria-labelledby="birthtime-label"></div>
         </div>
         <div data-show-when="birthtime=*"><label for="birthplace">出生地（用于校正真太阳时）</label><input type="text" id="birthplace" placeholder="例如：湖北武汉"></div>
-        <p class="hint">只填日期能排出年、月、日三柱；加上出生时间能排完整四柱；再选性别能排大运。这是可选的传统视角，只作对照参考，不参与任何打分和排序。</p>
+        <p class="hint">只填日期能排年、月、日三柱；加上出生时间能排完整四柱；再选性别能排大运。</p>
         <p class="hint" id="baziPreview"></p></div>
     </div></section>
 
     <!-- ===== 7 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge">七</div><div class="sec-title">现实约束（硬门槛）</div></div>
-      <p class="sec-why">下面几项都可能让一个志愿直接作废：色盲色弱、单科成绩、学费、户籍条件等。现在问清楚，比录取以后才发现报不了要好。没有的项直接跳过。</p>
+      <p class="sec-why">下面几项可能让某些志愿报不了，没有的跳过。</p>
 
       <div data-profile-id="body" class="q"><div class="q-label">身体条件有以下情况吗？<span class="opt-note">（选填，可多选）</span></div><div class="opts stack"><label class="opt"><input type="checkbox" name="body" value="色盲"><span class="box">色盲</span></label><label class="opt"><input type="checkbox" name="body" value="色弱"><span class="box">色弱</span></label><label class="opt"><input type="checkbox" name="body" value="单色识别不能"><span class="box">单色识别不能</span></label><label class="opt"><input type="checkbox" name="body" value="矫正视力低于 4.8"><span class="box">矫正视力低于 4.8</span></label><label class="opt"><input type="checkbox" name="body" value="嗅觉迟钝"><span class="box">嗅觉迟钝</span></label><label class="opt"><input type="checkbox" name="body" value="听力障碍"><span class="box">听力障碍</span></label><label class="opt"><input type="checkbox" name="body" value="口吃、斜视或面部明显缺陷"><span class="box">口吃、斜视或面部明显缺陷</span></label><label class="opt"><input type="checkbox" name="body" value="肢体残疾或持残疾证"><span class="box">肢体残疾或持残疾证</span></label><label class="opt"><input type="checkbox" name="body" value="需长期治疗的慢性病"><span class="box">需长期治疗的慢性病</span></label><label class="opt"><input type="checkbox" name="body" value="其他"><span class="box">其他</span></label><label class="opt"><input type="checkbox" name="body" value="以上都没有"><span class="box">以上都没有</span></label><label class="opt"><input type="checkbox" name="body" value="不清楚没查过"><span class="box">不清楚没查过</span></label><label class="opt"><input type="checkbox" name="body" value="不想说"><span class="box">不想说</span></label></div><div class="followup" data-when="body=其他"><span class="ftag">追问</span><div data-profile-id="bodyNote" class="q"><div class="q-label">其他需要核对的身体条件<span class="opt-note">（选填）</span></div><label for="bodyNote">简单说明即可</label><input type="text" id="bodyNote"></div></div><label for="height_cm">身高（厘米，选填）</label><input type="number" id="height_cm"></div>
-      <div data-show-when="goal=参军军警;special=军校/警校|招飞（空军/海军/民航）"><div data-profile-id="mil_body_privacy" class="q"><div class="q-label">军警或招飞体检补充<span class="opt-note">（选填；不采集政审信息）</span></div><p class="hint">身高已在上题填写。以下只记录本人知道的情况，报考资格还要核当年体检标准；不想说可不填。</p><div class="opts"><label class="opt"><input type="radio" name="mil_body_privacy" value="愿意补充"><span class="box">愿意补充</span></label><label class="opt"><input type="radio" name="mil_body_privacy" value="不想说"><span class="box">不想说</span></label></div><div data-show-when="mil_body_privacy=愿意补充"><label for="weight_kg">体重（千克）</label><input type="number" id="weight_kg"><div class="opts"><label class="opt"><input type="radio" name="tattoo" value="有纹身"><span class="box">有纹身</span></label><label class="opt"><input type="radio" name="tattoo" value="无纹身"><span class="box">无纹身</span></label><label class="opt"><input type="radio" name="tattoo" value="不清楚"><span class="box">不清楚</span></label></div><div class="opts"><label class="opt"><input type="radio" name="glasses" value="戴眼镜"><span class="box">戴眼镜</span></label><label class="opt"><input type="radio" name="glasses" value="不戴眼镜"><span class="box">不戴眼镜</span></label><label class="opt"><input type="radio" name="glasses" value="不清楚"><span class="box">不清楚</span></label></div></div></div></div>
+      <div data-show-when="goal=参军军警;special=军校/警校|招飞（空军/海军/民航）"><div data-profile-id="mil_body_privacy" class="q"><div class="q-label">军警或招飞体检补充<span class="opt-note">（选填）</span></div><p class="hint">身高在上一题填过了。</p><div class="opts"><label class="opt"><input type="radio" name="mil_body_privacy" value="愿意补充"><span class="box">愿意补充</span></label><label class="opt"><input type="radio" name="mil_body_privacy" value="不想说"><span class="box">不想说</span></label></div><div data-show-when="mil_body_privacy=愿意补充"><label for="weight_kg">体重（千克）</label><input type="number" id="weight_kg"><div class="opts"><label class="opt"><input type="radio" name="tattoo" value="有纹身"><span class="box">有纹身</span></label><label class="opt"><input type="radio" name="tattoo" value="无纹身"><span class="box">无纹身</span></label><label class="opt"><input type="radio" name="tattoo" value="不清楚"><span class="box">不清楚</span></label></div><div class="opts"><label class="opt"><input type="radio" name="glasses" value="戴眼镜"><span class="box">戴眼镜</span></label><label class="opt"><input type="radio" name="glasses" value="不戴眼镜"><span class="box">不戴眼镜</span></label><label class="opt"><input type="radio" name="glasses" value="不清楚"><span class="box">不清楚</span></label></div></div></div></div>
 
       <div data-profile-id="eyesurgery" class="q"><div class="q-label">视力的具体情况<span class="opt-note">（选填；招飞、军校、警校、航海等体检会查）</span></div>
         <div class="opts"><label class="opt"><input type="radio" name="eyesurgery" value="做过近视手术或戴过OK镜"><span class="box">做过近视手术或戴过 OK 镜</span></label><label class="opt"><input type="radio" name="eyesurgery" value="没有"><span class="box">没有</span></label><label class="opt"><input type="radio" name="eyesurgery" value="不清楚"><span class="box">不清楚</span></label><label class="opt"><input type="radio" name="eyesurgery" value="不想说"><span class="box">不想说</span></label></div>
         <label for="nakedeye">裸眼视力</label><input data-profile-label="裸眼视力" class="mt" type="text" id="nakedeye" placeholder="例如：左 4.6，右 4.8"></div>
 
-      <div data-profile-id="birthym" class="q"><div class="q-label">出生年月<span class="opt-note">（选填；只用于判断军校、招飞等的年龄条件）</span></div><p class="hint">八字部分填过出生日期的，这里可不填。</p>
+      <div data-profile-id="birthym" class="q"><div class="q-label">出生年月<span class="opt-note">（选填，军校、招飞看年龄）</span></div><p class="hint">八字部分填过出生日期，这里就不用填。</p>
         <input type="month" id="birthym"></div>
 
-      <div data-profile-id="political" class="q"><div class="q-label">政治面貌<span class="opt-note">（选填；只用于核对报考条件）</span></div>
+      <div data-profile-id="political" class="q"><div class="q-label">政治面貌<span class="opt-note">（选填）</span></div>
         <div class="opts"><label class="opt"><input type="radio" name="political" value="共青团员"><span class="box">共青团员</span></label><label class="opt"><input type="radio" name="political" value="中共党员或预备党员"><span class="box">中共党员或预备党员</span></label><label class="opt"><input type="radio" name="political" value="群众"><span class="box">群众</span></label><label class="opt"><input type="radio" name="political" value="不想说"><span class="box">不想说</span></label></div></div>
-      <div data-profile-id="ethnicity_privacy" class="q"><div class="q-label">民族<span class="opt-note">（选填；只用于民族班、预科等条件核对）</span></div>
+      <div data-profile-id="ethnicity_privacy" class="q"><div class="q-label">民族<span class="opt-note">（选填，民族班、预科会用到）</span></div>
         <div class="opts"><label class="opt"><input type="radio" name="ethnicity_privacy" value="愿意填写"><span class="box">愿意填写</span></label><label class="opt"><input type="radio" name="ethnicity_privacy" value="不想说"><span class="box">不想说</span></label></div>
         <div data-show-when="ethnicity_privacy=愿意填写"><label for="ethnicity">民族名称</label><input type="text" id="ethnicity" placeholder="例如：蒙古族"></div></div>
 
@@ -702,10 +700,10 @@
           <label class="opt"><input type="radio" name="lang" value="俄语"><span class="box">俄语</span></label>
           <label class="opt"><input type="radio" name="lang" value="其他语种"><span class="box">其他语种</span></label>
         </div>
-        <p class="hint">部分专业只招英语语种考生，小语种考生要特别留意。</p></div>
+        </div>
       <div class="followup" data-when="lang=其他语种"><span class="ftag">追问</span><div data-profile-id="lang_other" class="q"><div class="q-label">其他外语语种</div><label for="lang_other">语种名称</label><input type="text" id="lang_other"></div></div>
 
-      <div data-profile-id="weaksubject" class="q"><div class="q-label">有没有明显拖后腿的单科？<span class="opt-note">（选填）</span></div><p class="hint">部分专业对单科成绩有要求。</p>
+      <div data-profile-id="weaksubject" class="q"><div class="q-label">有没有明显拖后腿的单科？<span class="opt-note">（选填）</span></div>
         <input type="text" id="weaksubject" placeholder="例如：英语偏弱"></div>
 
       <div data-profile-id="money" class="q"><div class="q-label">每年学费最多能接受多少？<span class="opt-note">（选填）</span></div><div class="opts stack"><label class="opt"><input type="radio" name="money" value="6000 元以内"><span class="box">6000 元以内</span></label><label class="opt"><input type="radio" name="money" value="6000—1.5 万元"><span class="box">6000—1.5 万元</span></label><label class="opt"><input type="radio" name="money" value="1.5—3 万元"><span class="box">1.5—3 万元</span></label><label class="opt"><input type="radio" name="money" value="3—6 万元"><span class="box">3—6 万元</span></label><label class="opt"><input type="radio" name="money" value="6 万元以上"><span class="box">6 万元以上</span></label><label class="opt"><input type="radio" name="money" value="要和家里商量"><span class="box">要和家里商量</span></label><label class="opt"><input type="radio" name="money" value="不想说"><span class="box">不想说</span></label></div><div data-hide-when="money=不想说"><label for="four_year_budget">四年学费加生活费总共最多多少万元（选填）</label><input data-profile-label="四年总预算（万元）" type="number" id="four_year_budget"></div></div>
@@ -723,7 +721,7 @@
           <label class="opt"><input type="radio" name="onlychild" value="否,没这顾虑"><span class="box">否，没这方面顾虑</span></label>
           <label class="opt"><input type="radio" name="onlychild" value="有此考虑"><span class="box">有此考虑</span></label>
         <label class="opt"><input type="radio" name="onlychild" value="不想说"><span class="box">不想说</span></label></div></div>
-      <div data-profile-id="awards" class="q"><div class="q-label">有学科竞赛 / 特长 / 获奖吗？<span class="opt-note">（选填，可多选；与强基、综评、专项有关）</span></div>
+      <div data-profile-id="awards" class="q"><div class="q-label">有学科竞赛 / 特长 / 获奖吗？<span class="opt-note">（选填，可多选）</span></div>
         <div class="opts">
           <label class="opt"><input type="checkbox" name="awards" value="五大学科竞赛获奖"><span class="box">五大学科竞赛获奖</span></label>
           <label class="opt"><input type="checkbox" name="awards" value="科技创新类"><span class="box">科技创新类</span></label>
@@ -734,9 +732,9 @@
         </div>
         <div data-show-when="awards=五大学科竞赛获奖|科技创新类|文体特长|英语/作文类|省级以上荣誉"><label for="award_level">最高获奖等级</label><input data-profile-label="最高获奖等级" type="text" id="award_level" placeholder="例如：数学竞赛省一等奖"></div></div>
 
-      <div data-profile-id="famspecial" class="q"><div class="q-label">家里有没有军人、警察烈士，因公牺牲或伤残，长期在边防等特殊岗位的情况？<span class="opt-note">（选填；只答有没有，不用写细节）</span></div>
+      <div data-profile-id="famspecial" class="q"><div class="q-label">家里有没有军人或警察是烈士、因公牺牲或伤残，或长期在边防等特殊岗位？<span class="opt-note">（选填）</span></div>
         <div class="opts"><label class="opt"><input type="radio" name="famspecial" value="有，需要核对优待政策"><span class="box">有，需要核对优待政策</span></label><label class="opt"><input type="radio" name="famspecial" value="没有"><span class="box">没有</span></label><label class="opt"><input type="radio" name="famspecial" value="不想说"><span class="box">不想说</span></label></div>
-        <p class="hint">这类情况在部分院校和批次有优先录取或照顾政策。只需告诉我们“有”，具体由你对照当年政策核对。</p></div>
+        <p class="hint">只答有没有，不用写细节。</p></div>
       <div data-profile-id="special" class="q req"><div class="q-label">特殊招生路径，有了解或意向吗？<span class="opt-note">（可多选，不了解就选最后一项）</span></div>
         <div class="opts stack">
           <label class="opt"><input type="checkbox" name="special" value="强基计划"><span class="box">强基计划（基础学科）</span></label>
@@ -747,11 +745,11 @@
           <label class="opt"><input type="checkbox" name="special" value="定向/民族班等"><span class="box">定向培养 / 民族班等</span></label>
           <label class="opt"><input type="checkbox" name="special" value="招飞（空军/海军/民航）"><span class="box">招飞（空军/海军/民航）</span></label><label class="opt"><input type="checkbox" name="special" value="港澳高校独立招生"><span class="box">港澳高校独立招生</span></label><label class="opt"><input type="checkbox" name="special" value="高职单招或提前招生"><span class="box">高职单招或提前招生</span></label><label class="opt"><input type="checkbox" name="special" value="航海类"><span class="box">航海类</span></label><label class="opt"><input type="checkbox" name="special" value="小语种（外语口试）"><span class="box">小语种（外语口试）</span></label><label class="opt"><input type="checkbox" name="special" value="中外合作办学"><span class="box">中外合作办学</span></label><label class="opt"><input type="checkbox" name="special" value="其他"><span class="box">其他</span></label><label class="opt"><input type="checkbox" name="special" value="都没考虑"><span class="box">都没考虑 / 不了解</span></label>
         </div>
-        <p class="hint">不了解也没关系，后面几题帮我们判断你可能符合哪些。</p></div><div class="followup" data-when="special=其他"><span class="ftag">追问</span><div data-profile-id="special_other" class="q"><div class="q-label">其他特殊路径</div><label for="special_other">路径名称或待核对的问题</label><input type="text" id="special_other"></div></div>
+        </div><div class="followup" data-when="special=其他"><span class="ftag">追问</span><div data-profile-id="special_other" class="q"><div class="q-label">其他特殊路径</div><label for="special_other">路径名称或待核对的问题</label><input type="text" id="special_other"></div></div>
 
       <div data-hide-when="stage=高一或高二">
         <span class="ftag">专项计划资格（选填）</span>
-        <p class="hint">不了解专项也请答，我们来判断你够不够条件；不想说可以跳过。资格要按当年官方公告核对，不用写详细地址。</p>
+        <p class="hint">不了解专项也可以答，这几题用来判断你够不够条件。</p>
         <div data-profile-id="zx_hukou" class="q"><div class="q-label">本人户籍在农村或脱贫县（实施区域）吗？</div><div class="opts"><label class="opt"><input type="radio" name="zx_hukou" value="是"><span class="box">是</span></label><label class="opt"><input type="radio" name="zx_hukou" value="否"><span class="box">否</span></label><label class="opt"><input type="radio" name="zx_hukou" value="不清楚"><span class="box">不清楚</span></label><label class="opt"><input type="radio" name="zx_hukou" value="不想说"><span class="box">不想说</span></label></div></div>
         <div data-profile-id="zx_years" class="q"><div class="q-label">本人户籍在当地已满 3 年吗？</div><div class="opts"><label class="opt"><input type="radio" name="zx_years" value="是"><span class="box">是</span></label><label class="opt"><input type="radio" name="zx_years" value="否"><span class="box">否</span></label><label class="opt"><input type="radio" name="zx_years" value="不清楚"><span class="box">不清楚</span></label><label class="opt"><input type="radio" name="zx_years" value="不想说"><span class="box">不想说</span></label></div></div>
         <div data-profile-id="zx_parents" class="q"><div class="q-label">父母或法定监护人的户籍也在当地吗？</div><div class="opts"><label class="opt"><input type="radio" name="zx_parents" value="是"><span class="box">是</span></label><label class="opt"><input type="radio" name="zx_parents" value="否"><span class="box">否</span></label><label class="opt"><input type="radio" name="zx_parents" value="不清楚"><span class="box">不清楚</span></label><label class="opt"><input type="radio" name="zx_parents" value="不想说"><span class="box">不想说</span></label></div></div>
@@ -760,7 +758,7 @@
 
       <div data-profile-id="servetime" class="q"><div class="q-label">如果读公费师范、定向医学或定向培养，能接受毕业后到指定地区服务几年吗？<span class="opt-note">（选填）</span></div>
         <div class="opts stack"><label class="opt"><input type="radio" name="servetime" value="能接受，县乡也愿意"><span class="box">能接受，县城或乡镇也愿意</span></label><label class="opt"><input type="radio" name="servetime" value="能接受，但只限城区"><span class="box">能接受，但只限城区或省会</span></label><label class="opt"><input type="radio" name="servetime" value="不能接受"><span class="box">不能接受</span></label><label class="opt"><input type="radio" name="servetime" value="没想过"><span class="box">没想过</span></label></div>
-        <p class="hint">这类路径包学费、有岗位，但要按协议服务若干年，期间流动和读研常受限制，违约要退费并交违约金。</p></div>
+        <p class="hint">这类路径免学费、有岗位，但要按协议服务若干年，期间调动和读研常受限，违约要退费并交违约金。</p></div>
 
 
     </div></section>
@@ -770,7 +768,6 @@
       <div class="sec-head"><div class="badge">八</div><div class="sec-title">风险偏好与填报心态</div></div>
       <p class="stage-note" data-show-when="stage=高一或高二">这一节讲怎么填志愿，高一、高二先不用填，到高三再回来。</p>
       <div data-hide-when="stage=高一或高二">
-      <p class="sec-why">同样的分数，有人求稳，有人想冲一把更好的学校，这没有对错。但它决定志愿表怎么排：冲的放多少、保底放多少、万一滑档怎么办。</p>
 
       <div data-profile-id="risk" class="q req"><div class="q-label">"冲稳保"的风格，你更偏向？</div>
         <div class="opts stack">
@@ -779,7 +776,7 @@
           <label class="opt"><input type="radio" name="risk" value="敢冲名校"><span class="box">敢冲名校，能接受一定风险</span></label>
           <label class="opt"><input type="radio" name="risk" value="想搏一把"><span class="box">想搏一把，宁缺毋滥</span></label>
         </div></div>
-      <div data-profile-id="risk_floor" class="q"><div class="q-label">为了最想去的志愿，最低多大把握才愿意冒滑档风险？<span class="opt-note">（选填）</span></div><div class="opts stack"><label class="opt"><input type="radio" name="risk_floor" value="50%"><span class="box">50%</span></label><label class="opt"><input type="radio" name="risk_floor" value="70%"><span class="box">70%</span></label><label class="opt"><input type="radio" name="risk_floor" value="90%"><span class="box">90%</span></label><label class="opt"><input type="radio" name="risk_floor" value="99%"><span class="box">99%</span></label><label class="opt"><input type="radio" name="risk_floor" value="再大也不冒险"><span class="box">再大也不冒险</span></label><label class="opt"><input type="radio" name="risk_floor" value="说不清"><span class="box">说不清</span></label></div><p class="hint">这里只记你的风险底线，不是对录取机会的承诺。</p></div>
+      <div data-profile-id="risk_floor" class="q"><div class="q-label">为了最想去的志愿，最低多大把握才愿意冒滑档风险？<span class="opt-note">（选填）</span></div><div class="opts stack"><label class="opt"><input type="radio" name="risk_floor" value="50%"><span class="box">50%</span></label><label class="opt"><input type="radio" name="risk_floor" value="70%"><span class="box">70%</span></label><label class="opt"><input type="radio" name="risk_floor" value="90%"><span class="box">90%</span></label><label class="opt"><input type="radio" name="risk_floor" value="99%"><span class="box">99%</span></label><label class="opt"><input type="radio" name="risk_floor" value="再大也不冒险"><span class="box">再大也不冒险</span></label><label class="opt"><input type="radio" name="risk_floor" value="说不清"><span class="box">说不清</span></label></div></div>
 
 
 
@@ -794,7 +791,7 @@
 
       <div class="followup" data-when="tiaoji=不愿意">
         <span class="ftag">追问 · 确认一下风险</span>
-        <div data-profile-id="tiaoji_confirm" class="q req"><div class="q-label">不服从调剂，万一你的分进了某校投档线、却够不上你填的专业，可能被"退档"、直接掉到下一批次。了解这个风险后，你还坚持吗？</div>
+        <div data-profile-id="tiaoji_confirm" class="q req"><div class="q-label">不服从调剂时，分数够学校、却够不上所填专业，可能被退档，掉到下一批次。还坚持不服从吗？</div>
           <div class="opts stack">
             <label class="opt"><input type="radio" name="tiaoji_confirm" value="仍坚持"><span class="box">仍坚持（我能接受这个风险）</span></label>
             <label class="opt"><input type="radio" name="tiaoji_confirm" value="改为看情况"><span class="box">那我改成"看情况"</span></label>
@@ -810,10 +807,9 @@
     <!-- ===== 9 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge">九</div><div class="sec-title">排个序：到底谁最重要</div></div>
-      <p class="sec-why">几所学校、几个专业各有长短时，最后靠这个排序拍板。排在前面的，打分时权重更高。</p>
 
       <div data-profile-id="priority" class="q req" id="rankq"><div class="q-label">按重要程度，依次点选下面五项（先点最重要的）</div>
-        <p class="hint">点一下 = 排上序号；再点一下 = 取消。点错了可以"清空重排"。</p>
+        <p class="hint">点一下排上序号，再点一次取消。</p>
         <div class="rank" id="rankChoices">
           <button type="button" class="rank-item" data-id="学校层次（名校光环）"><span class="rank-num">–</span><span>学校层次 · 名校光环</span></button>
           <button type="button" class="rank-item" data-id="专业（兴趣与适配）"><span class="rank-num">–</span><span>专业 · 我感兴趣、适合我</span></button>
@@ -828,7 +824,7 @@
     <!-- ===== 10 方向与状态 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge">十</div><div class="sec-title">方向与状态 <span class="opt-note">（可选）</span></div></div>
-      <p class="sec-why">选志愿卡住，很多时候不是缺信息，而是想要的和该要的搅在一起，或者压力太大顾不上想。这一节帮你看清卡在哪里，整节都可以跳过。</p>
+      <p class="sec-why">整节可以跳过。</p>
 
       <div data-profile-id="idea_by" class="q"><div class="q-label">你现在想报的方向，主要是谁的主意？</div>
         <div class="opts stack"><label class="opt"><input type="radio" name="idea_by" value="主要是我自己"><span class="box">主要是我自己</span></label><label class="opt"><input type="radio" name="idea_by" value="主要是父母"><span class="box">主要是父母</span></label><label class="opt"><input type="radio" name="idea_by" value="我和父母差不多"><span class="box">我和父母差不多</span></label><label class="opt"><input type="radio" name="idea_by" value="老师或亲戚的建议"><span class="box">老师或亲戚的建议</span></label><label class="opt"><input type="radio" name="idea_by" value="跟着同学和排名走"><span class="box">跟着同学和排名走</span></label><label class="opt"><input type="radio" name="idea_by" value="还没有方向"><span class="box">还没有方向</span></label></div></div>
@@ -839,37 +835,36 @@
       <div data-profile-id="adapt" class="q"><div class="q-label">下面四句话，哪些符合你？<span class="opt-note">（可多选）</span></div>
         <div class="opts stack"><label class="opt"><input type="checkbox" name="adapt" value="我会想几年后的自己会在做什么"><span class="box">我会想几年后的自己会在做什么</span></label><label class="opt"><input type="checkbox" name="adapt" value="我觉得这条路我自己能做主"><span class="box">我觉得这条路我自己能做主</span></label><label class="opt"><input type="checkbox" name="adapt" value="我会主动去了解陌生的方向"><span class="box">我会主动去了解陌生的方向</span></label><label class="opt"><input type="checkbox" name="adapt" value="我相信需要的东西我学得会"><span class="box">我相信需要的东西我学得会</span></label></div></div>
 
-      <div data-profile-id="fear" class="q"><div class="q-label">你最怕的结果是什么？<span class="opt-note">（选填）</span></div><p class="hint">写给自己看的，可以直说。</p>
+      <div data-profile-id="fear" class="q"><div class="q-label">你最怕的结果是什么？<span class="opt-note">（选填）</span></div><p class="hint">可以直说。</p>
         <textarea id="fear"></textarea></div>
 
       <div data-profile-id="mood" class="q"><div class="q-label">最近两周，你的睡眠、情绪和精力怎么样？</div>
         <div class="opts stack"><label class="opt"><input type="radio" name="mood" value="基本正常"><span class="box">基本正常</span></label><label class="opt"><input type="radio" name="mood" value="有些压力，但能应付"><span class="box">有些压力，但能应付</span></label><label class="opt"><input type="radio" name="mood" value="经常低落或焦虑，已经影响学习和生活"><span class="box">经常低落或焦虑，已经影响学习和生活</span></label><label class="opt"><input type="radio" name="mood" value="不想说"><span class="box">不想说</span></label></div></div>
       <div class="followup" data-when="mood=经常低落或焦虑，已经影响学习和生活">
         <span class="ftag">想对你说</span>
-        <p class="hint">谢谢你写下来。这种状态值得认真对待：建议和信任的老师、家人聊一聊，或者找学校的心理老师，也可以拨打全国统一心理援助热线 12356。如果有伤害自己的念头，或者正处在危险中，请马上拨打 120 或 110，并告诉身边的人。</p>
+        <p class="hint">这种状态值得认真对待。可以找信任的老师、家人或学校心理老师聊聊，也可以打心理援助热线 12356。如果有伤害自己的念头或正处在危险中，马上打 120 或 110，并告诉身边的人。</p>
       </div>
     </div></section>
 
     <!-- ===== 10 ===== -->
     <section class="section"><div class="card">
       <div class="sec-head"><div class="badge two">十一</div><div class="sec-title">你心里的话</div></div>
-      <p class="sec-why">数据能算出你考得上哪里，算不出你真正在乎什么。下面几句写得越具体，分析越贴近你。</p>
 
       <div data-profile-id="worry" class="q"><div class="q-label">关于填志愿，你现在最纠结、最想弄明白的一件事是什么？<span class="opt-note">（选填）</span></div>
         <textarea id="worry" placeholder="例如：分数够得着好学校，但专业可能被调剂"></textarea></div>
 
-      <div data-profile-id="family" class="q"><div class="q-label">家里人对你的志愿有什么期望？如果他们和你想法不一样，也请如实写下来。<span class="opt-note">（选填）</span></div>
+      <div data-profile-id="family" class="q"><div class="q-label">家里对你的志愿有什么期望？<span class="opt-note">（选填）</span></div>
         <textarea id="family" placeholder="例如：爸妈希望我学医，我更想学计算机"></textarea>
-        <p class="hint">父母的期望和你的想法不一样很常见。两边都写下来，分析时会分开看待，不替任何一方做决定。</p></div>
+        <p class="hint">和你想的不一样也照实写。</p></div>
 
       <div data-profile-id="fam_worry" class="q"><div class="q-label">家里最担心的是什么？<span class="opt-note">（可多选）</span></div>
         <div class="opts stack"><label class="opt"><input type="checkbox" name="fam_worry" value="就业不稳定"><span class="box">就业不稳定</span></label><label class="opt"><input type="checkbox" name="fam_worry" value="收入不高"><span class="box">收入不高</span></label><label class="opt"><input type="checkbox" name="fam_worry" value="离家太远"><span class="box">离家太远</span></label><label class="opt"><input type="checkbox" name="fam_worry" value="学费负担"><span class="box">学费负担</span></label><label class="opt"><input type="checkbox" name="fam_worry" value="学校层次不够"><span class="box">学校层次不够</span></label><label class="opt"><input type="checkbox" name="fam_worry" value="面子、和别人家比"><span class="box">面子、和别人家比</span></label><label class="opt"><input type="checkbox" name="fam_worry" value="安全与身体"><span class="box">安全与身体</span></label><label class="opt"><input type="checkbox" name="fam_worry" value="怕孩子吃苦"><span class="box">怕孩子吃苦</span></label><label class="opt"><input type="checkbox" name="fam_worry" value="没什么特别担心"><span class="box">没什么特别担心</span></label></div>
-        <p class="hint">父母的担心和他们给的办法是两回事。比如担心不稳定，办法不一定只有读师范。把担心说清楚，常常能找到你和家里都能接受的路。</p></div>
+        </div>
 
       <div data-profile-id="fam_plan" class="q"><div class="q-label">家里给的具体办法是什么（比如读师范、学医、考公、留在本省）？你自己怎么看？<span class="opt-note">（选填）</span></div>
         <textarea id="fam_plan" placeholder="例如：妈妈想让我读师范，因为稳定；我觉得稳定可以，但不想当老师"></textarea></div>
 
-      <div data-profile-id="more" class="q"><div class="q-label">关于你自己或家庭，还有什么想让顾问知道的？<span class="opt-note">（选填）</span></div>
+      <div data-profile-id="more" class="q"><div class="q-label">关于你自己或家里，还有什么想补充的？<span class="opt-note">（选填）</span></div>
         <textarea id="more"></textarea></div>
     </div></section>
 
@@ -892,7 +887,7 @@
     <p class="copy-done" id="copyDone" role="status"></p>
 
     <div id="output">
-      <p class="out-head">没能自动复制。请长按全选复制下面的内容。</p>
+      <p class="out-head">没能自动复制，请长按下面的内容，全选后复制。</p>
       <textarea id="summary" readonly></textarea>
       <div class="copy-row">
         <button class="copy-btn" type="button" onclick="copySummary()">再试一次复制</button>
@@ -902,12 +897,12 @@
   </div>
 
   <div class="vow">
-    说明：这份问卷和后续分析都不是官方意见。招生计划、分数线和报考规则，以本省考试院填报系统、当年招生计划和各校招生章程为准。分析用的 AI 也可能出错，关键信息请自己再核对一遍。最后怎么填，由你和家里决定。
+    这不是官方意见，招生计划和录取规则以本省考试院和各校招生章程为准；最后怎么填由你和家里决定。
   </div>
 </div>
 
 <script src="assets/profile-recipient.js?v=20261019p"></script>
-<script src="assets/questionnaire.js?v=20261202b"></script>
+<script src="assets/questionnaire.js?v=20261203a"></script>
 <script>
   function updateBaziPreview(){
     var el=document.getElementById('baziPreview'); if(!el) return;
@@ -1016,10 +1011,10 @@
     if(document.getElementById('restoredBar')) return;
     var bar=document.createElement('div'); bar.id='restoredBar';
     bar.className='restored-bar';
-    var txt=document.createElement('span'); txt.textContent='已为你恢复上次填写的内容，接着填就好。';
+    var txt=document.createElement('span'); txt.textContent='已恢复上次填的内容。';
     var btn=document.createElement('button'); btn.type='button'; btn.textContent='清空重填';
     btn.className='restored-reset';
-    btn.addEventListener('click',function(){ if(confirm('确定清空已填写的内容、从头开始吗？此操作无法撤销。')){ clearState(); location.reload(); } });
+    btn.addEventListener('click',function(){ if(confirm('确定清空所有作答吗？清空后找不回来。')){ clearState(); location.reload(); } });
     bar.appendChild(txt); bar.appendChild(btn);
     var top=document.querySelector('.topbar');
     if(top&&top.parentNode) top.parentNode.insertBefore(bar, top.nextSibling);
@@ -1035,7 +1030,7 @@
   }
   function showWarn(miss){
     var warn=document.getElementById('warn');
-    document.getElementById('warnMsg').textContent='还有 '+miss.length+' 处没填。点题目可以回去补；不想填就直接复制，这些会留空。';
+    document.getElementById('warnMsg').textContent='还有 '+miss.length+' 道必答题没填。点题目回去补，或直接复制已填的内容。';
     var list=document.getElementById('warnList'); list.innerHTML='';
     miss.forEach(function(q){
       var chip=document.createElement('div'); chip.className='warn-chip'; chip.textContent=getLabel(q);
@@ -1057,7 +1052,7 @@
 
   function copySummary(){
     var ta=document.getElementById('summary'),msg=document.getElementById('copiedMsg');
-    var done=function(){msg.textContent='已复制 ✓ 发回去就行';};
+    var done=function(){msg.textContent='已复制 ✓';};
     var fb=function(){ta.removeAttribute('readonly');ta.focus();ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='请长按文本框手动复制';}ta.setAttribute('readonly','readonly');};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done).catch(fb);}else{fb();}
   }

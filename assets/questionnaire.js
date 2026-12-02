@@ -186,8 +186,8 @@
       buttons.forEach(function(btn,i){ btn.setAttribute('aria-pressed',String(modes[i][0]===mode)); });
       // One line each: what this mode asks for, and when to switch.
       hint.textContent=planningBrief
-        ? (kind==='grad'?'只答几题。已有目标学校或录取，换完整问卷。':'只答几题。已有目标岗位或 offer，换完整问卷。')
-        : (kind==='grad'?'会问到花费、答复期限和语言，说不清的可以留空。':'会问到岗位要求、报考条件、薪酬和工时，说不清的可以留空。');
+        ? (kind==='grad'?'几道核心题，都能跳过。已有目标学校或录取，选完整问卷。':'几道核心题，都能跳过。已有目标岗位或 offer，选完整问卷。')
+        : (kind==='grad'?'还会问花费、答复期限和语言，说不清的可以空着。':'还会问岗位要求、报考条件、薪酬和工时，说不清的可以空着。');
       hideWarn();
       document.getElementById('output').classList.remove('show');
       document.getElementById('summary').value='';
@@ -365,7 +365,7 @@
   function zhiquMarkCopyStale(e){
     var msg=document.getElementById('copyDone');
     if(!zhiquCopyFresh||!msg||(e&&e.target&&e.target.id==='summary'))return;
-    zhiquCopyFresh=false;msg.textContent='复制后又改了答案，请再点一次复制';
+    zhiquCopyFresh=false;msg.textContent='改过答案了，请重新复制';
   }
   if(typeof document.addEventListener==='function'){
     document.addEventListener('input',zhiquMarkCopyStale);
@@ -374,10 +374,10 @@
   function zhiquCopyNotice(){
     var note=document.getElementById('copyPrivacy');if(!note)return;
     if(zhiquRecipient()){
-      note.textContent='加密后只有'+zhiquRecipient().name+'能打开。想自己交给 AI 分析？';
+      note.textContent='复制的内容已加密，只有'+zhiquRecipient().name+'能打开。自己用 AI 分析，请点';
       var button=document.createElement('button');button.type='button';button.className='plain-copy';button.textContent='复制未加密版本';
       button.addEventListener('click',function(){zhiquCopy(zhiquProfile(document.body.getAttribute('data-profile-kind')),true);});note.appendChild(button);
-    }else note.textContent='尚未配置接收人公钥，复制的是未加密画像';
+    }else note.textContent='复制的内容没有加密，可以直接粘贴给 AI 助手。';
   }
   var copyRevision=0;
   var clipboardWrite=Promise.resolve();
@@ -390,7 +390,7 @@
       if(recipient&&!plain)full=await zhiquEncrypt(full,recipient);
       if(revision!==copyRevision) return null;
       out.classList.remove('show');ta.value=full;
-      var done=function(){msg.textContent='已复制 ✓ 直接粘贴发回去就行';msg.classList.add('show');zhiquCopyFresh=true;};
+      var done=function(){msg.textContent='已复制 ✓ 可以粘贴了';msg.classList.add('show');zhiquCopyFresh=true;};
       var fail=function(){msg.textContent='没能自动复制，请长按全选复制';msg.classList.add('show');out.classList.add('show');out.scrollIntoView({block:'start'});};
       if(navigator.clipboard&&navigator.clipboard.writeText){
         var write=clipboardWrite.then(function(){
@@ -404,7 +404,7 @@
     }catch(e){
       if(revision!==copyRevision) return null;
       // Never silently send cleartext when encryption was selected.
-      ta.value='';out.classList.remove('show');msg.textContent='未能生成画像，请使用支持安全加密的最新版浏览器并重试。';msg.classList.add('show');
+      ta.value='';out.classList.remove('show');msg.textContent='没能生成画像，请换最新版浏览器再试。';msg.classList.add('show');
       return null;
     }
   }

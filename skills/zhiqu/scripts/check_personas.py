@@ -86,6 +86,12 @@ FORM_QUESTION_HISTORY = {
     ('grad', '8bcf0611', 'money'): '读研期间每年能落实的总支出（学费加生活费；选填）',
     ('grad', '8bcf0611', 'name'): '怎么称呼你？（可留空）',
     ('grad', '8bcf0611', 'rank_in_major'): '专业排名（知道就写）',
+    # The 2026-12-03 copy-edit shortened these labels; options and ids unchanged.
+    ('grad', '8bcf0611', 'job_need'): '你想去的岗位，真的要求硕士吗？',
+    ('grad', '8bcf0611', 'ky_cross_basis'): '跨考的先修基础与资格核实情况',
+    ('grad', '8bcf0611', 'more'): '还有什么想让顾问知道的？（选填）',
+    ('career', 'ab439b1f', 'availability'): '最早到岗时间与可用于实习、招聘或考试的时间（选填）',
+    ('career', 'ab439b1f', 'more'): '还有什么想让顾问知道的？（选填）',
 }
 
 
@@ -118,7 +124,8 @@ def profile_errors(data,questions,kind):
             if isinstance(item,dict) and item.get('followup_of') and item['followup_of'] not in seen:
                 errors.append(str(item.get('id'))+'：追问指向未作答的题目')
     missing=data.get('未填的必答题')
-    if not isinstance(missing,list) or any(not isinstance(q,str) or q not in {x['q'] for x in questions.values()} for q in missing):
+    known={x['q'] for x in questions.values()}|{text for (k,form,_),text in FORM_QUESTION_HISTORY.items() if k==kind and form==data.get('form')}
+    if not isinstance(missing,list) or any(not isinstance(q,str) or q not in known for q in missing):
         errors.append('未填的必答题须列问卷原题')
     if not isinstance(data.get('rank'),list) or not isinstance(data.get('derived'),dict):errors.append('rank/derived 类型错误')
     return errors

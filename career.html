@@ -6,7 +6,7 @@
 <title>求职 · 自我盘点</title>
 <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.7/lunar.js" defer></script>
 <link rel="icon" type="image/png" href="assets/logo-192.png">
-<link rel="stylesheet" href="assets/questionnaire.css?v=20261202b">
+<link rel="stylesheet" href="assets/questionnaire.css?v=20261203a">
 </head>
 <body data-profile-kind="career">
 
@@ -25,9 +25,9 @@
 
   <div class="intro">
     <p class="lede">不知道该找哪类工作，可以从一件做过的事说起。</p>
-    <p>比如实习时喜欢和客户聊需求，却不喜欢追销售指标。这条线索能帮你分清两个名称相近的岗位。</p>
+    <p>比如实习时喜欢和客户聊需求，却不喜欢追销售指标。</p>
     <hr class="rule">
-    <p><span class="how">最后一步</span>点“复制我的画像”，发给帮你做规划的人。</p>
+    <p><span class="how">最后一步</span>点“复制我的画像”，发给帮你规划的人。自己用 AI 分析，就点按钮下方的“复制未加密版本”，粘贴给 AI 助手。</p>
   </div>
 
   <div data-planning-intake></div>
@@ -36,7 +36,6 @@
 
     <section class="section" data-title="你现在的位置"><div class="card">
       <div class="sec-head"><div class="badge">一</div><div class="sec-title">你现在的位置</div></div>
-      <p class="sec-why">你现在最想解决什么，会决定先看哪些岗位、哪些条件需要再问。</p>
 
       <div data-profile-id="worry" data-intake-core class="q"><div class="q-label" id="worry-label">现在最纠结、最想弄明白的一件事<span class="opt-note">（选填）</span></div>
         <textarea aria-labelledby="worry-label" id="worry" placeholder="例如：喜欢整理数据，快毕业了，不知道该投哪些岗位"></textarea></div>
@@ -45,7 +44,7 @@
         <input type="text" id="name" placeholder="例如：小林"></div>
 
       <div data-profile-id="degree" data-intake-core class="q req" ><div class="q-label" id="degree-label">最高学历</div>
-        <p class="hint">在读就选目前就读的层次，具体岗位能否报考还要看取得学历的时间。</p>
+        <p class="hint">在读就选正在读的层次。</p>
         <div role="radiogroup" aria-labelledby="degree-label" class="opts"><label class="opt"><input type="radio" name="degree" value="专科"><span class="box">专科</span></label>
           <label class="opt"><input type="radio" name="degree" value="本科"><span class="box">本科</span></label>
           <label class="opt"><input type="radio" name="degree" value="硕士"><span class="box">硕士</span></label>
@@ -57,7 +56,7 @@
         <input type="text" id="school_major" placeholder="例如：武汉大学"></div>
       <div data-profile-id="major_name" data-intake-core class="q req"><div class="q-label" id="major_name-label">主修专业全名</div>
         <input aria-labelledby="major_name-label" type="text" id="major_name" placeholder="例如：财务管理"></div>
-<div data-profile-id="major_code" class="q"><div class="q-label">专业代码、辅修与双学位<span class="opt-note">（选填）</span></div><p class="hint">专科、本科、研究生的专业代码各有一套，按学籍或毕业证填写。</p>
+<div data-profile-id="major_code" class="q"><div class="q-label">专业代码、辅修与双学位<span class="opt-note">（选填）</span></div><p class="hint">照学籍或毕业证上的写。</p>
         <label for="major_code">专业代码或学科门类</label><input data-profile-label="专业代码或学科门类" type="text" id="major_code" placeholder="例如：120204"><label for="minor_major">辅修专业</label><input data-profile-label="辅修专业" type="text" id="minor_major" placeholder="例如：法学"><label for="dual_major">双学位专业</label><input data-profile-label="双学位专业" type="text" id="dual_major" placeholder="例如：英语"></div>
       <div data-profile-id="degree_status" class="q" ><div class="q-label">学位能否拿到<span class="opt-note">（选填）</span></div><div class="opts stack"><label class="opt"><input type="radio" name="degree_status" value="已取得"><span class="box">已取得</span></label>
           <label class="opt"><input type="radio" name="degree_status" value="预计按期取得"><span class="box">预计按期取得</span></label>
@@ -129,7 +128,7 @@
       <div data-show-when="employee_insurance=是"><div data-profile-id="employee_insurance_start" class="q" ><div class="q-label">职工社保的缴纳起止年月<span class="opt-note">（选填）</span></div><div id="employee_insurance_start-label" class="minilabel">开始年月</div>
         <input type="month" id="employee_insurance_start" aria-labelledby="employee_insurance_start-label"><div id="employee_insurance_end-label" class="minilabel">结束年月；仍持续可留空</div>
         <input type="month" id="employee_insurance_end" aria-labelledby="employee_insurance_end-label"></div></div>
-      <div data-profile-id="employment_history" class="q" ><div class="q-label">签约、工作和参保需要补充的情况<span class="opt-note">（选填）</span></div><p class="hint">可写补充协议是否生效、实际入职还是实习、参保种类。不填证件号或账户号。</p><textarea id="employment_history" placeholder="例如：三方已签，补充协议未生效；目前是实习"></textarea></div>
+      <div data-profile-id="employment_history" class="q" ><div class="q-label">签约、工作和参保需要补充的情况<span class="opt-note">（选填）</span></div><p class="hint">比如补充协议是否生效、是入职还是实习、交的哪种社保。不写证件号和账号。</p><textarea id="employment_history" placeholder="例如：三方已签，补充协议未生效；目前是实习"></textarea></div>
 
       <div data-profile-id="archive_status" class="q" data-show-when="stage_now=已毕业离校后未落实工作|已毕业正在工作|已毕业工作过现在没工作"><div class="q-label">档案与组织关系目前在哪里<span class="opt-note">（选填）</span></div><div class="opts stack"><label class="opt"><input type="radio" name="archive_status" value="仍在学校"><span class="box">仍在学校</span></label>
           <label class="opt"><input type="radio" name="archive_status" value="公共人才服务机构"><span class="box">公共人才服务机构</span></label>
@@ -137,7 +136,7 @@
           <label class="opt"><input type="radio" name="archive_status" value="不清楚"><span class="box">不清楚</span></label>
           <label class="opt"><input type="radio" name="archive_status" value="不想说"><span class="box">不想说</span></label></div></div>
 
-      <div data-profile-id="availability" class="q"><div class="q-label">最早到岗时间与可用于实习、招聘或考试的时间<span class="opt-note">（选填）</span></div>
+      <div data-profile-id="availability" class="q"><div class="q-label">最早什么时候能入职，现在能抽出多少时间实习、面试或考试<span class="opt-note">（选填）</span></div>
         <textarea id="availability" placeholder="例如：明年 6 月毕业后可全职；现在每周可实习 3 天"></textarea></div>
 
       <div class="followup" data-when="degree=专科">
@@ -148,7 +147,7 @@
             <label class="opt"><input type="radio" name="upgrade_plan" value="先工作"><span class="box">先工作</span></label>
             <label class="opt"><input type="radio" name="upgrade_plan" value="想比较再决定"><span class="box">想比较再决定</span></label>
           </div></div>
-        <div data-profile-id="upgrade_detail" class="q"><div class="q-label">升本想打开什么岗位，以及可投入的时间和费用<span class="opt-note">（选填）</span></div><p class="hint">写所在省、预计毕业年月、升本类型和专业、目标岗位、能脱产多久、费用上限。不知道的不用先查。</p>
+        <div data-profile-id="upgrade_detail" class="q"><div class="q-label">升本是为了能投哪些岗位，能花多少时间和钱<span class="opt-note">（选填）</span></div><p class="hint">写所在省、哪年哪月毕业、想考哪类升本和什么专业、目标岗位、能不上班专心准备多久、最多花多少钱。</p>
           <textarea id="upgrade_detail" placeholder="例如：湖北，2027 年 6 月毕业，想专升本读会计学"></textarea></div>
       </div>
 
@@ -204,13 +203,13 @@
           <label class="opt"><input type="radio" name="has_offer" value="谈着还没定"><span class="box">谈着还没定</span></label></div></div>
       <div class="followup" data-when="has_offer=有|谈着还没定">
         <span class="ftag">追问 · 比较 offer</span>
-        <div data-profile-id="offers_list" class="q" ><div class="q-label">已有 offer 的细节<span class="opt-note">（选填）</span></div><p class="hint">逐个写：合同甲方全称、实际工作地点、税前固定工资与保证月数、奖金条件、试用期工资和期限、工时、社保公积金缴纳城市／基数／比例、是否已签三方或劳动合同、违约金、答复截止日。不知道的写“待问”。</p><textarea data-profile-label="录用条件" id="offers_list" placeholder="例如：甲公司，武汉，税前固定 8000 元/月……"></textarea>
+        <div data-profile-id="offers_list" class="q" ><div class="q-label">已有 offer 的细节<span class="opt-note">（选填）</span></div><p class="hint">每份写清：签合同的公司全称、实际工作地点、税前固定工资和每年保证发几个月、奖金怎么算、试用期工资和时长、工时、社保公积金在哪交和按什么基数比例、签没签三方或劳动合同、违约金、哪天前答复。不知道就写“待问”。</p><textarea data-profile-label="录用条件" id="offers_list" placeholder="例如：甲公司，武汉，税前固定 8000 元/月……"></textarea>
         <div class="opts"><label class="opt"><input data-profile-label="用工形式" type="radio" name="offer_employment" value="直签"><span class="box">直签</span></label>
           <label class="opt"><input data-profile-label="用工形式" type="radio" name="offer_employment" value="劳务派遣"><span class="box">劳务派遣</span></label>
           <label class="opt"><input data-profile-label="用工形式" type="radio" name="offer_employment" value="外包驻场"><span class="box">外包驻场</span></label>
           <label class="opt"><input data-profile-label="用工形式" type="radio" name="offer_employment" value="编外合同"><span class="box">编外合同</span></label>
           <label class="opt"><input data-profile-label="用工形式" type="radio" name="offer_employment" value="事业编制"><span class="box">事业编制</span></label>
-          <label class="opt"><input data-profile-label="用工形式" type="radio" name="offer_employment" value="不清楚"><span class="box">不清楚</span></label></div><p class="hint">多份 offer 请在上面的文字里分别标明用工形式，不能把不同公司的条件拼在一起。</p></div>
+          <label class="opt"><input data-profile-label="用工形式" type="radio" name="offer_employment" value="不清楚"><span class="box">不清楚</span></label></div><p class="hint">多份 offer 在上面分开写，各自标明用工形式。</p></div>
       </div>
 
       <div class="followup" data-when="job_stage=在职，考虑跳槽|手里有offer在比较|已签约在考虑解约">
@@ -219,7 +218,7 @@
           <input type="text" id="current_job" placeholder="例如：顾问，8000 元，2 年"></div>
         <div data-profile-id="leave_reason" class="q"><div class="q-label">想离开或继续找的主要原因<span class="opt-note">（选填）</span></div>
           <textarea id="leave_reason" placeholder="例如：加班多；晋升空间小"></textarea></div>
-        <div data-profile-id="current_terms" class="q"><div class="q-label">内部改善的结果，以及离职时要考虑的约定<span class="opt-note">（选填）</span></div><p class="hint">写是否谈过调岗或加薪及对方答复；工时、固定与浮动收入、奖金兑现日；服务期、竞业限制和交接时间。不贴保密材料。</p>
+        <div data-profile-id="current_terms" class="q"><div class="q-label">跟单位谈过调岗或加薪吗？离职要处理哪些约定<span class="opt-note">（选填）</span></div><p class="hint">写谈没谈过调岗或加薪、对方怎么答复，以及工时、固定和浮动收入、奖金哪天发、服务期、竞业限制、交接要多久。</p>
           <textarea id="current_terms" placeholder="例如：已谈过加薪，对方 3 月底前答复"></textarea></div>
       </div>
 
@@ -233,7 +232,7 @@
         </div></div>
       <div class="followup" data-when="change_plan=换行业但不换岗位|换岗位但不换行业|行业和岗位都换|还不清楚">
         <span class="ftag">追问 · 换方向</span>
-        <div data-profile-id="transition_detail" class="q"><div class="q-label">想转到哪里、验证过什么、能接受多大代价<span class="opt-note">（选填）</span></div><p class="hint">写目标行业或岗位、已有技能和成果、看过的招聘要求；能接受的降薪或职级变化、每周学习时间、学习费用上限。没想好可以写卡在哪里。</p>
+        <div data-profile-id="transition_detail" class="q"><div class="q-label">想转到哪里、验证过什么、能接受多大代价<span class="opt-note">（选填）</span></div><p class="hint">写目标行业或岗位、已有的技能和成果、看过哪些招聘要求，能接受降多少薪或降级、每周能学多久、学习最多花多少钱。没想好就写卡在哪。</p>
           <textarea id="transition_detail" placeholder="例如：想转数据分析，会 SQL，能接受降薪 20%"></textarea></div>
       </div>
 
@@ -243,7 +242,6 @@
 
     <section class="section" data-title="能力与经历"><div class="card">
       <div class="sec-head"><div class="badge">二</div><div class="sec-title">能力与经历</div></div>
-      <p class="sec-why">做过的具体工作能帮助判断哪些岗位值得先看。也可以回来再补。</p>
 
       <div data-profile-id="work_exp" data-intake-core class="q"><div class="q-label" id="work_exp-label">实习或工作经历</div><p class="hint">写一件你负责过的事。</p>
         <textarea aria-labelledby="work_exp-label" id="work_exp" placeholder="例如：在事务所实习 3 个月，负责整理审计底稿"></textarea></div>
@@ -355,7 +353,6 @@
 
     <section class="section" data-title="想做什么样的工作"><div class="card">
       <div class="sec-head"><div class="badge">三</div><div class="sec-title">想做什么样的工作</div></div>
-      <p class="sec-why">工资只是一部分。每天具体在做什么、和什么样的人打交道、节奏快慢，决定了你能不能做得久。</p>
 
       <div data-profile-id="content_pref" class="q"><div class="q-label">你更喜欢哪类工作内容<span class="opt-note">（可多选）</span></div>
         <div class="opts stack">
@@ -424,7 +421,7 @@
         <div data-profile-id="birth_month_disclosure" class="q" ><div class="q-label">出生年月<span class="opt-note">（选填）</span></div><div class="opts"><label class="opt"><input data-profile-label="出生年月填写意愿" type="radio" name="birth_month_disclosure" value="愿意填写"><span class="box">愿意填写</span></label>
           <label class="opt"><input data-profile-label="出生年月填写意愿" type="radio" name="birth_month_disclosure" value="不想说"><span class="box">不想说</span></label></div>
       <div data-show-when="birth_month_disclosure=愿意填写"><input data-profile-label="出生年月" type="month" id="ps_birth_month"></div></div>
-      <div data-profile-id="ps_eligibility" class="q" ><div class="q-label">报考可能涉及的经历<span class="opt-note">（选填）</span></div><p class="hint">基层服务项目、退役或相关工作：写类型、起止时间、是否服务期满及考核结果。不填证件号。</p><textarea id="ps_eligibility" placeholder="例如：西部计划，2024.7–2026.7，已期满，考核合格"></textarea></div>
+      <div data-profile-id="ps_eligibility" class="q" ><div class="q-label">报考可能涉及的经历<span class="opt-note">（选填）</span></div><p class="hint">西部计划等基层服务项目、退役或相关工作：写类型、起止时间、是否服务期满和考核结果。不写证件号。</p><textarea id="ps_eligibility" placeholder="例如：西部计划，2024.7–2026.7，已期满，考核合格"></textarea></div>
         <div data-profile-id="ps_route" class="q"><div class="q-label">具体想走哪几条<span class="opt-note">（可多选）</span></div>
         <div class="opts stack">
           <label class="opt"><input type="checkbox" name="ps_route" value="国考"><span class="box">国考</span></label>
@@ -500,7 +497,6 @@
 
     <section class="section" data-title="钱与城市"><div class="card">
       <div class="sec-head"><div class="badge">四</div><div class="sec-title">钱与城市</div></div>
-      <p class="sec-why">同样的月薪，在不同城市、不同的五险一金和年终奖下，到手和能攒下的钱差别很大。先说出你的底线。</p>
 
       <div data-profile-id="salary_known" class="q" ><div class="q-label">最低到手月薪<span class="opt-note">（选填）</span></div><div class="opts stack"><label class="opt"><input type="radio" name="salary_known" value="有大致底线"><span class="box">有大致底线</span></label>
           <label class="opt"><input type="radio" name="salary_known" value="不确定，请帮我算"><span class="box">不确定，请帮我算</span></label>
@@ -554,7 +550,7 @@
         </div></div>
       <div class="followup" data-when="settle_hukou=需要|最好有|不清楚">
         <span class="ftag">追问 · 城市政策</span>
-        <div data-profile-id="city_policy_need" class="q"><div class="q-label">落户或人才政策要解决什么、最晚何时需要<span class="opt-note">（选填）</span></div><p class="hint">写目标城市或区、落户是必须还是偏好、最晚何时需要、已了解的政策或单位说法。不清楚的写“待查”。</p>
+        <div data-profile-id="city_policy_need" class="q"><div class="q-label">落户或人才政策想解决什么<span class="opt-note">（选填）</span></div><p class="hint">写目标城市或区、落户是必须还是最好有、最晚什么时候要、已经知道的政策或单位说法。不清楚就写“待查”。</p>
           <textarea id="city_policy_need" placeholder="例如：杭州，必须落户，2027 年底前"></textarea></div>
       </div>
 
@@ -562,7 +558,6 @@
 
     <section class="section" data-title="现实约束"><div class="card">
       <div class="sec-head"><div class="badge">五</div><div class="sec-title">现实约束</div></div>
-      <p class="sec-why">家里的经济情况、健康和家人的期望，常常比兴趣更早决定你能等多久、能冒多大的险。</p>
 
       <div data-profile-id="income_deadline_status" class="q" ><div class="q-label">最晚哪个月必须开始有稳定收入<span class="opt-note">（选填）</span></div><div class="opts"><label class="opt"><input type="radio" name="income_deadline_status" value="有明确月份"><span class="box">有明确月份</span></label>
           <label class="opt"><input type="radio" name="income_deadline_status" value="不确定"><span class="box">不确定</span></label>
@@ -571,7 +566,7 @@
 
       <div data-profile-id="buffer_disclosure" class="q" ><div class="q-label">可用于等待、升本或转行的钱<span class="opt-note">（选填）</span></div><div class="opts"><label class="opt"><input type="radio" name="buffer_disclosure" value="愿意填写"><span class="box">愿意填写</span></label>
           <label class="opt"><input type="radio" name="buffer_disclosure" value="不想说"><span class="box">不想说</span></label></div></div>
-      <div data-show-when="buffer_disclosure=愿意填写"><div data-profile-id="cash_buffer" class="q" ><div class="q-label">可用缓冲与搬迁成本<span class="opt-note">（选填）</span></div><p class="hint">写可用的缓冲金额、能撑多久、要预留的钱和一次性搬迁成本。不填账户信息。</p><textarea id="cash_buffer" placeholder="例如：2 万元，能撑 4 个月；搬家约 3000 元"></textarea></div></div>
+      <div data-show-when="buffer_disclosure=愿意填写"><div data-profile-id="cash_buffer" class="q" ><div class="q-label">可用缓冲与搬迁成本<span class="opt-note">（选填）</span></div><p class="hint">写手头能用的钱、能撑几个月、要留着不动的钱、搬一次家要花多少。</p><textarea id="cash_buffer" placeholder="例如：2 万元，能撑 4 个月；搬家约 3000 元"></textarea></div></div>
 
       <div data-profile-id="limitation" class="q" ><div class="q-label">身体条件对岗位可能有哪些限制<span class="opt-note">（选填，可多选）</span></div><div class="opts stack"><label class="opt"><input type="checkbox" name="limitation" value="色觉异常"><span class="box">色觉异常</span></label>
           <label class="opt"><input type="checkbox" name="limitation" value="视力需矫正"><span class="box">视力需矫正</span></label>
@@ -580,11 +575,11 @@
           <label class="opt"><input type="checkbox" name="limitation" value="其他"><span class="box">其他</span></label>
           <label class="opt"><input type="checkbox" name="limitation" value="以上没有"><span class="box">以上没有</span></label>
           <label class="opt"><input type="checkbox" name="limitation" value="不清楚"><span class="box">不清楚</span></label>
-          <label class="opt"><input type="checkbox" name="limitation" value="不想说"><span class="box">不想说</span></label></div><p class="hint">这里只用于提醒核对岗位体检标准，不据此判定能不能录用。</p></div>
+          <label class="opt"><input type="checkbox" name="limitation" value="不想说"><span class="box">不想说</span></label></div></div>
       <div data-show-when="limitation=其他"><div data-profile-id="limitation_other" class="q" ><div class="q-label">其他身体限制<span class="opt-note">（选填）</span></div>
         <input type="text" id="limitation_other"></div></div>
 
-      <div data-profile-id="family_expect" class="q"><div class="q-label">家里对你工作的期望<span class="opt-note">（选填）</span></div><p class="hint">和你的想法不一样也请如实写。</p>
+      <div data-profile-id="family_expect" class="q"><div class="q-label">家里对你工作的期望<span class="opt-note">（选填）</span></div><p class="hint">和你想的不一样也照实写。</p>
         <textarea id="family_expect" placeholder="例如：希望我回老家考编"></textarea></div>
 
 
@@ -597,7 +592,7 @@
           <label class="opt"><input type="checkbox" name="fam_worry" value="年龄不等人"><span class="box">年龄不等人</span></label>
           <label class="opt"><input type="checkbox" name="fam_worry" value="身体和压力"><span class="box">身体和压力</span></label>
           <label class="opt"><input type="checkbox" name="fam_worry" value="没什么特别担心"><span class="box">没什么特别担心</span></label><label class="opt"><input type="checkbox" name="fam_worry" value="不想说"><span class="box">不想说</span></label></div>
-        <p class="hint">家里的“担心”和他们给的“办法”是两回事。把担心说清楚，常常能找到你和家里都能接受的路。</p></div>
+        </div>
 
       <div data-profile-id="fam_plan" class="q"><div class="q-label">家里给的具体办法是什么？你自己怎么看？<span class="opt-note">（选填）</span></div>
         <textarea id="fam_plan" placeholder="例如：家里希望我考编或进国企；我觉得……"></textarea></div>
@@ -605,7 +600,7 @@
 
     <section class="section" data-title="方向与状态（可选）"><div class="card">
       <div class="sec-head"><div class="badge">六</div><div class="sec-title">方向与状态 <span class="opt-note">（可选）</span></div></div>
-      <p class="sec-why">很多人手里已经有几个想投的公司或岗位，却说不清为什么；也有人投了很多没有回音，越来越没底。这一节帮你看清卡在哪：大多是很普通的烦恼，不代表你有什么问题。整节都可以跳过。作答只保存在你自己的浏览器里，发不发给 AI 由你决定。</p>
+      <p class="sec-why">整节可以跳过。</p>
 
       <div data-profile-id="tgt1" class="q"><div class="q-label">已经有的目标岗位或公司（最多三个），分别是谁提出的？</div>
         <label for="tgt1">目标 1</label><input data-profile-label="公司与岗位" type="text" id="tgt1" placeholder="例如：某银行 管培生">
@@ -672,7 +667,7 @@
       <div data-profile-id="flow" class="q"><div class="q-label">最近一次做到忘了时间的事是什么？<span class="opt-note">（选填）</span></div><p class="hint">学习、工作、爱好都算。</p>
         <input type="text" id="flow" placeholder="例如：做数学建模时连熬两晚"></div>
 
-      <div data-profile-id="fear" class="q"><div class="q-label">你最怕的结果是什么？一直拖着没决定，真正的原因是什么？<span class="opt-note">（选填）</span></div><p class="hint">写给自己看的，可以直说。</p>
+      <div data-profile-id="fear" class="q"><div class="q-label">你最怕的结果是什么？一直拖着没决定，真正的原因是什么？<span class="opt-note">（选填）</span></div><p class="hint">可以直说。</p>
         <textarea id="fear"></textarea></div>
 
       <div data-profile-id="mood" class="q"><div class="q-label">最近两周，你的睡眠、情绪和精力怎么样？</div>
@@ -684,13 +679,13 @@
         </div></div>
       <div class="followup" data-when="mood=经常低落或焦虑，已经影响学习和生活">
         <span class="ftag">想对你说</span>
-        <p class="hint">谢谢你写下来。这种状态值得认真对待：建议和信任的老师、家人聊一聊，或者找学校的心理老师，也可以拨打全国统一心理援助热线 12356。如果有伤害自己的念头，或者正处在危险中，请马上拨打 120 或 110，并告诉身边的人。</p>
+        <p class="hint">这种状态值得认真对待。可以找信任的老师、家人或学校心理老师聊聊，也可以打心理援助热线 12356。如果有伤害自己的念头或正处在危险中，马上打 120 或 110，并告诉身边的人。</p>
       </div>
     </div></section>
 
     <section class="section" data-title="性格与传统视角（可选）"><div class="card">
       <div class="sec-head"><div class="badge">七</div><div class="sec-title">性格与传统视角 <span class="opt-note">（可选）</span></div></div>
-      <p class="sec-why">你是什么样的人，会影响你适合什么样的路。前半部分是性格自评；后半部分是一个传统视角——八字，只用来对照和自我反思，不参与任何打分和排序。整节都可以跳过。</p>
+      <p class="sec-why">后半的八字只作参考，不参与打分和排序。</p>
 
       <div data-profile-id="people" class="q"><div class="q-label">你更喜欢和什么打交道？</div>
         <div class="opts">
@@ -762,16 +757,15 @@
           <label class="opt"><input data-profile-label="性别（排大运用）" type="radio" name="bz_sex" value="女"><span class="box">女</span></label>
           <label class="opt"><input data-profile-label="性别（排大运用）" type="radio" name="bz_sex" value="不排大运"><span class="box">不排大运</span></label>
         </div></div>
-        <p class="hint">只填日期能排出年、月、日三柱；加上出生时间能排完整四柱；再选性别能排大运。这是可选的传统视角，只作对照参考，不参与任何打分和排序。</p>
+        <p class="hint">只填日期能排年、月、日三柱；加上出生时间能排完整四柱；再选性别能排大运。</p>
         <p class="hint" id="baziPreview"></p></div>
     </div></section>
 
     <section class="section" data-title="优先级排序"><div class="card">
       <div class="sec-head"><div class="badge">八</div><div class="sec-title">优先级排序</div></div>
-      <p class="sec-why">有些条件会互相冲突。知道自己更在意什么时可以排一排，还在摸索时可以跳过。</p>
 
       <div data-profile-id="priority" class="q" id="rankq"><div class="q-label">按重要程度，依次点选下面七项（先点最重要的）</div>
-        <p class="hint">只排你能确定的几项，拿不准可以留空。点一下排上序号，再点一下取消。</p>
+        <p class="hint">只点想清楚的几项，也可以不排。再点一次取消。</p>
         <div class="rank" id="rank">
           <button type="button" class="rank-item" data-id="收入"><span class="rank-num">–</span><span>收入</span></button>
           <button type="button" class="rank-item" data-id="工作内容"><span class="rank-num">–</span><span>工作内容 · 做得开心</span></button>
@@ -794,12 +788,12 @@
 
     <section class="section" data-title="心里话"><div class="card">
       <div class="sec-head"><div class="badge">九</div><div class="sec-title">你心里的话</div></div>
-      <p class="sec-why">有些事只有你自己能说：你在担心什么，家里怎么想。写得越具体，分析越贴近你。</p>
+      <p class="sec-why">写清谁说的、说了什么，方便之后核实。</p>
 
       <div data-profile-id="advice" class="q"><div class="q-label">已经听到的建议或消息<span class="opt-note">（选填）</span></div>
         <textarea id="advice" placeholder="例如：朋友说某行业很赚钱；某机构说交钱包就业"></textarea></div>
 
-      <div data-profile-id="more" class="q"><div class="q-label">还有什么想让顾问知道的？<span class="opt-note">（选填）</span></div>
+      <div data-profile-id="more" class="q"><div class="q-label">还有什么想补充的？<span class="opt-note">（选填）</span></div>
         <textarea id="more"></textarea></div>
     </div></section>
 
@@ -823,7 +817,7 @@
     <p class="copy-done" id="copyDone" role="status"></p>
 
     <div id="output">
-      <p class="out-head">没能自动复制。请长按全选复制下面的内容。</p>
+      <p class="out-head">没能自动复制，请长按下面的内容，全选后复制。</p>
       <textarea id="summary" readonly></textarea>
       <div class="copy-row">
         <button class="copy-btn" type="button" onclick="copySummary()">再试一次复制</button>
@@ -833,12 +827,12 @@
   </div>
 
   <div class="vow">
-    说明：这份问卷和后续分析都不是官方意见。薪资、政策和招聘条件，以劳动合同、用人单位的书面文件和人社部门发布的信息为准。分析用的 AI 也可能出错，关键信息请自己再核对一遍。最后怎么选，由你自己决定。
+    这不是官方意见，薪资和招聘条件以劳动合同和单位的书面文件为准；最后怎么选由你决定。
   </div>
 </div>
 
 <script src="assets/profile-recipient.js?v=20261019p"></script>
-<script src="assets/questionnaire.js?v=20261202b"></script>
+<script src="assets/questionnaire.js?v=20261203a"></script>
 <script>
   function updateBaziPreview(){
     var el=document.getElementById('baziPreview'); if(!el) return;
@@ -947,10 +941,10 @@
     if(document.getElementById('restoredBar')) return;
     var bar=document.createElement('div'); bar.id='restoredBar';
     bar.className='restored-bar';
-    var txt=document.createElement('span'); txt.textContent='已为你恢复上次填写的内容，接着填就好。';
+    var txt=document.createElement('span'); txt.textContent='已恢复上次填的内容。';
     var btn=document.createElement('button'); btn.type='button'; btn.textContent='清空重填';
     btn.className='restored-reset';
-    btn.addEventListener('click',function(){ if(confirm('确定清空已填写的内容、从头开始吗？此操作无法撤销。')){ clearState(); location.reload(); } });
+    btn.addEventListener('click',function(){ if(confirm('确定清空所有作答吗？清空后找不回来。')){ clearState(); location.reload(); } });
     bar.appendChild(txt); bar.appendChild(btn);
     var top=document.querySelector('.topbar');
     if(top&&top.parentNode) top.parentNode.insertBefore(bar, top.nextSibling);
@@ -967,7 +961,7 @@
   }
   function showWarn(miss){
     var warn=document.getElementById('warn');
-    document.getElementById('warnMsg').textContent='还有 '+miss.length+' 处没填。点题目可以回去补；不想填就直接复制，这些会留空。';
+    document.getElementById('warnMsg').textContent='还有 '+miss.length+' 道必答题没填。点题目回去补，或直接复制已填的内容。';
     var list=document.getElementById('warnList'); list.innerHTML='';
     miss.forEach(function(q){
       var chip=document.createElement('div'); chip.className='warn-chip'; chip.textContent=getLabel(q);
@@ -990,7 +984,7 @@
 
   function copySummary(){
     var ta=document.getElementById('summary'),msg=document.getElementById('copiedMsg');
-    var done=function(){msg.textContent='已复制 ✓ 发回去就行';};
+    var done=function(){msg.textContent='已复制 ✓';};
     var fb=function(){ta.removeAttribute('readonly');ta.focus();ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='请长按文本框手动复制';}ta.setAttribute('readonly','readonly');};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done).catch(fb);}else{fb();}
   }
