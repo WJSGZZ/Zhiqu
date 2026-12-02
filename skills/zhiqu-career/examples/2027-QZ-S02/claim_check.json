@@ -20927,11 +20927,11 @@
     }
   ],
   "report_snapshot": {
-    "trace_sha256": "428560e9481ec2708eb911a751cadbe06d18b17f7211e85e5ebfdaefb85c4d91",
+    "trace_sha256": "9c70e589b5777eb86bfc3173b99c953012a345e050a91b1d811486de44bfb8b5",
     "artifacts": {
       "report.md": "caf501508e4bb94fa89ef30378a716f496ff000289aa508092a9fec6dc852eff",
-      "report.html": "4021097fe264bcd0daee8a3703e37b996c8c096bbef70d0bd2b69e8a051c0ceb",
-      "2027-QZ-S02-report.pdf": "588815242891105c29653161035e28406485708ec9783e995c0863a1c4bd64ca"
+      "report.html": "d9bc08b37159a92caea14fd9be459361384b918be641a9b7dc36af243ca98d72",
+      "2027-QZ-S02-report.pdf": "99315ec926b9b10ed504c042a533e8d925b2789a6aaf7e39a0e5ef194c3f8826"
     }
   }
 }

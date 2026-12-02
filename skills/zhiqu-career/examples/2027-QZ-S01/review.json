@@ -95,11 +95,11 @@
     "verification_scope": "本轮更新为附核对材料的PDF，自评和机器核对通过后仍等待独立审核；未补造官方原文和独立批准。"
   },
   "snapshot": {
-    "2027-QZ-S01-report.pdf": "8b776f829fbaf4810c743018bf4409a317e289a2020545cc03aa25a5ddbea9ed",
+    "2027-QZ-S01-report.pdf": "87553a20bd59266b3abc805c9a17b386309fc00aa3e0cf262bd62ee3d563ca3b",
     "calculations.json": "c9f6ffdadaa69063d1698e768de5b96dbfb4f2cafdd9a803a0a136e2d4ee2bae",
     "candidates.json": "3ffc2bc156346f42fbfacce9b243f26199511bb088405c601c9017efa4063c05",
     "case.json": "56c199fd854ba948916bb91afa440ed6d7b72a1c86500cd8d202dda6df921955",
-    "claim_check.json": "8458e2ba5fc3905ddd131325ef885106718c9934d7cc6b48dbc57fe8cdb591b5",
+    "claim_check.json": "d6e7b77973c696ebf5a2200d596b7a1a6fbd5060f6d77ad8393756337cdc3c74",
     "directions.json": "6f799d567cc51a1d860a40f8d9bbbf4c16f3bfcd2af58b999cc1db8c54f2761e",
     "evidence.json": "2ddba53ef171d3e4d650af8ed27273a30bb449ef63ffd0480bff3a924f9564f3",
     "judgment.json": "3f7455fd010637e7b0f16acacce93573a3fc2c7f8045264fdc0a8fad8293417d",
@@ -108,9 +108,9 @@
     "profile.txt": "69dfeb57cf005a4ace3990e51a96b3b821e9de0c130dd1f8eae5b2088f5bef5e",
     "profile_parse.json": "ec01d04e9f24802ce85fc5d2a069ee8532f7911604e9cdfe9a3a47191baec990",
     "profile_snapshot.json": "0a6cb6835c42b9e3a0e18679bd40d3c99c433453287f9e2a231e357647a858d9",
-    "report.html": "874f4f27b8b595bb0d7359b302fab4a90416724998afa6706f7799749a66d58f",
+    "report.html": "885b679edf185a57b396456c72957b7ac0f9d74d2881b770c1f300d9bc4efc40",
     "report.md": "0895952f1caa72b7576496650f775ddafc6137d721509d0fe4868561a12c2195",
-    "report_trace.json": "af0f09425856b24f603c7a5a013b512492f96a4b5083d5224ee3872b22ae9159",
+    "report_trace.json": "588bac1c495d43bd8d8dd9af535aed89b044c59ee9fecefeaaff56b81ec8c78c",
     "rules_check.json": "bda48a6be3aff5fdb6d27f0800903873b37d636b4444a9ed460b302c5d5b08f9"
   },
   "checklist_update_note": "仅核查单表述及核查工具记录更新；报告与计算原件未改。保留历史复核记录，当前仍等待独立审核，不是重新批准。",
@@ -641,6 +641,17 @@
         "claim_check.json"
       ],
       "reason": "首次咨询原答引用校验兼容复验。逐例重建的正文、数字引用及核对材料一致，原画像、计算、逐句判定与 PDF 保持原快照。此次只登记画像工具版本；原复核结论与交付状态按原记录保留。"
+    },
+    {
+      "date": "2026-12-02",
+      "by": "Claude（工具搬到 zhiqu-shared，未重新评审内容）",
+      "files": [
+        "2027-QZ-S01-report.pdf",
+        "claim_check.json",
+        "report.html",
+        "report_trace.json"
+      ],
+      "reason": "生成与核对工具原样移到 zhiqu-shared/scripts，三版共用的“统一呈现与术语”移到 zhiqu-shared/references/report-style.md；规则快照路径和少数工具内容变化后真实重渲染。report.md、输入、计算与逐句判定不变，HTML/PDF 只差生成时刻；原复核结论与交付状态按原记录保留。"
     }
   ],
   "regeneration": {

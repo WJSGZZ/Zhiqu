@@ -16,8 +16,8 @@
   },
   "contract_sha256": "8efe50a42837daeec7a83de34e595fd7eeb88a8cfeff1a26afc20699fd951d76",
   "tool_sha256": {
-    "planning_report.py": "32ca898bbb421d198bdb1d35c9215014d0642ffdf5d08eb88f4030c5f050ddf6",
-    "planning_workflow.py": "9fff671fa8960d14eb752f632f4ba6b4960ee5a6c6d56dd78993fe6f657f57b3",
+    "planning_report.py": "35d70400dceebc51a691d6f7a4b88e893f6ecb30e3987af7a40d2a68cedc6068",
+    "planning_workflow.py": "e6c20fc82a7c383a268f6b05958950719478f43ffd870e2ec70d84f5dcdb9590",
     "operator_check.py": "79a4c46fee21efc47a609a4023d09cf4dd556ab2632a6410b8a93aff353d19a0",
     "check_demos.py": "67d4edc1cd737beeb6729783a736e667a97c12d8f7de2de673632d9d5c3370b8",
     "report.py": "c1a2e82e6ce5fb9fefd866e14679a24f1ad5dcdcf56e2bdc1d578668d10e1cd8",
@@ -25,11 +25,11 @@
     "profile_store.py": "7344bd1215457f0678bd805f3fd26f9cb8207e51aa1ee78f2a784ddffbf914f2",
     "claim_guards.py": "54bab4d942fafd148190df73cad34805538662b0a152ec5701c8a960e28dbd1d",
     "source_authentication.py": "b18201e997e0b4ca33c879979bc03f81deab1ea5edbbbc74cab6bf622821f278",
-    "official_source_audit.py": "c09c40a2c5eec18318fbb1fa52393ee37b4e63f636ec7ea3999084d12ecc0df1",
+    "official_source_audit.py": "458d9538d6316a01c53bf392318ceca3a39763c9ef514ff7897f6c28adf6ed62",
     "unit_validation.py": "46557d27aea835beb7e246ddfd3fa487520f5fcc77344b210c88dbd070d8b753",
-    "reader_language.py": "34a64a5989895ee11a166d41ae8a4c6b7b12f2924bb5234ae3b7bb401046bbfc",
+    "reader_language.py": "08d50ec77dac3938063f5197c7236d5e7da4ec45cdb2800bf207f75c850859a7",
     "claim_check.py": "9495d7fac08683e81002aa95d943de5f16030aa13d4c5ba08d27995d0b0f27bb",
-    "check_report.py": "943648b8c2b778f210550712d225c0b341d361c5c52e2fb751d4bec8d2e60917",
+    "check_report.py": "84c446276e056bd0a6385debabdca7c2cc87d134863a9cd6eff3905009612296",
     "authoring_metadata.py": "9ac0328c9a8bdeec672daede766f49f5e9c94c2761ae64e0ec32e2ed8abf404c"
   },
   "numeric_refs": [
@@ -1272,17 +1272,17 @@
   ],
   "artifacts": {
     "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-    "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-    "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
+    "report.html": "d64d6026048f16e1a2a0f0ef025c172fcd9dd7cec3d549e51bc31e8935157e7b",
+    "2027-QZ-S05-report.pdf": "cf1f03de137003ebc9342a5758d28b77a4b5a1d44347f762c6664a8c42af8118"
   },
   "delivery_status": "awaiting_operator_and_independent_review",
   "authoring": {
     "model": "未记录"
   },
   "renderer": {
-    "version": "sha256:89e0033dddcb4a79a03d5cfb4a98cb6702d29598f4da30797d54dfd0760b0756",
+    "version": "sha256:ad390277919915c7c396e5aa0906d2a80a097c291e4ed7a9a69cee0db6442690",
     "files_sha256": {
-      "planning_report.py": "32ca898bbb421d198bdb1d35c9215014d0642ffdf5d08eb88f4030c5f050ddf6",
+      "planning_report.py": "35d70400dceebc51a691d6f7a4b88e893f6ecb30e3987af7a40d2a68cedc6068",
       "render_report.py": "17c81658af1834fc1216d61ca3c11070934229a74d8d1175a1602a348ffd1c0f",
       "report.py": "c1a2e82e6ce5fb9fefd866e14679a24f1ad5dcdcf56e2bdc1d578668d10e1cd8"
     }
@@ -1290,7 +1290,7 @@
   "policy_sha256": {
     "zhiqu-shared/references/unit-families.json": "a535c6ba17dc14fcf1d30d8b5f45691da0ab2f78cb92a30b01a55de41e72c9a0",
     "zhiqu-shared/references/reader-language.json": "247453b7a5c1d0bf4b5d4997d57ee8d32a1cd70327fff2683322bf4c79e5476d",
-    "zhiqu/references/report-guide.md": "64f07ceae928f3f0f835fed6ee506bb794f9fca61d10bf504524e3b135413857"
+    "zhiqu-shared/references/report-style.md": "f1abfe22dc0891c5616486242e2155a276147105126b62fbdf1c952fad3ed7c6"
   },
   "official_domain_rows": {
     "bm.scs.gov.cn": "a5b2d342d4d1fb2a35210e26189034b4e24c734a3983ace1e4b6a78392d9e043",
@@ -1318,251 +1318,20 @@
   },
   "verification_tools_sha256": {
     "verify_report.py": "6baa67d0aca61ec2a793da7663f834c1074873440da35a48ea1bb47bbc27a6ee",
-    "verification_calculations.py": "24c83966e3bc62642683532ca98d4318d989efd7f5e4444a9c7d9c695accea98"
+    "verification_calculations.py": "806a11adf2da6947f01d085778d11405e5456e1d84a45b401d29193ceda140ae"
   },
   "regeneration_history": [
     {
-      "date": "2026-10-30",
-      "reason": "同表二字纵排检查与回溯结果短词不折行；真实重渲染，正文/数字/输入不变，生成时刻如实更新，不冒重核官方事实。",
-      "baseline_commit": "6daaa23",
-      "previous_trace_sha256": "711c03cdbfa6f28c36e0d2c3d1741539d1b4164ebd7ebd6b6b68a56fba3fdb3b",
+      "date": "2026-12-02",
+      "reason": "读研、求职所需的生成与核对工具原样移到 zhiqu-shared/scripts，三版共用的“统一呈现与术语”移到 zhiqu-shared/references/report-style.md；规则快照路径与少数工具内容随之变化，真实重渲染。report.md、输入、数字不变，生成时刻如实更新，不冒重核官方事实或原审批。",
+      "baseline_commit": "96baebd",
+      "previous_trace_sha256": "a7af31e3e95dbd31f63c254173417096a1a09c71c8c5b4c1c9cbc0951006671f",
       "previous_artifacts": {
         "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "cff1e3ca14fbc9145f6a1a4fbb3a4f14ae3c3e4544fbdeea5f215321011619d1",
-        "2027-QZ-S05-report.pdf": "a0932485cec61080da0cdf7a8351532db9c99bf17a19c9cb10a14348ab27ff3b"
+        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
+        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
       },
       "historical_compatibility_records": "见baseline_commit中同路径旧trace，不将旧兼容工具冒作本次生成器。"
-    }
-  ],
-  "compatibility_verifications": [
-    {
-      "date": "2026-10-30",
-      "kind": "existing_application_scope_compatibility",
-      "reason": "既有报名单校范围；旧案例未声明例外，正文、核对材料、数值与PDF字节不变。标准版本字段迁移另待决定，未改变版本读取源码；仅兼容流程指纹，不重认证官方事实或原审批。",
-      "changed_tools": {
-        "planning_workflow.py": {
-          "before": "4562a217b5d94864019b8346a11bda4568e9828e4cafd0d902ae05c87547f434",
-          "after": "66afce3c97657941d7e9b7c6c5d30fe2225970052a4d2eeb39981537ce78dac4"
-        }
-      },
-      "previous_trace_sha256": "fedeeb5375df0f0d47b6f5f9796ced4bd04f5fe86fb43e740ad41402172c3c77",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "appendix_materials_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-10-30",
-      "kind": "grad_exam_answer_compatibility",
-      "reason": "追加四项考研原答投影并兼容精确题号对象引语；历史无校验码迁移允许保留冻结分析，新老正文与材料分别比对；逐份组装正文、核对材料及PDF字节均未变。仅兼容流程指纹，不重新认证官方事实或原审批。",
-      "changed_tools": {
-        "planning_workflow.py": {
-          "before": "66afce3c97657941d7e9b7c6c5d30fe2225970052a4d2eeb39981537ce78dac4",
-          "after": "9d839c2310d28396340d75733ade67bec8b7067055dd29da218aeec4ab37283a"
-        },
-        "profile_store.py": {
-          "before": "a609d0a51cb4a27713fe00c8174069fd61df44656f2b859423e4712ca58b5cf1",
-          "after": "befbb880239b1fa3207b7875f396c70c2f21d500dca57d6bf9cedcac4db2a2be"
-        }
-      },
-      "previous_trace_sha256": "e2b7b6f3922b40b838d3a18aad6c057c9ce550afe56bd28c8adaff9e84eb2ff7",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "appendix_materials_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-10-30",
-      "kind": "career_work_boundary_compatibility",
-      "reason": "追加求职工作边界原答与已知键中文标签；历史无校验码迁移允许保留冻结分析，新老正文与材料分别比对；逐份组装正文、核对材料及PDF字节均未变。仅兼容流程指纹，不重新认证官方事实或原审批。",
-      "changed_tools": {
-        "profile_store.py": {
-          "before": "befbb880239b1fa3207b7875f396c70c2f21d500dca57d6bf9cedcac4db2a2be",
-          "after": "7d78ae78c185aa37cb8ba10b306ddf3505717f4c6572bfef8c268a81455df538"
-        },
-        "verify_report.py": {
-          "before": "e6b5191814dac954b8662107e07318a8d5b7620d51edd30d18848b6f8e7a84fe",
-          "after": "6baa67d0aca61ec2a793da7663f834c1074873440da35a48ea1bb47bbc27a6ee"
-        }
-      },
-      "previous_trace_sha256": "436df18af819cb499cc9561453229405561f69b7e2f09471dd77052508f2c2b1",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "appendix_materials_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-10-30",
-      "kind": "career_employment_answer_compatibility",
-      "reason": "追加在职工作、离开原因及在岗离职约定原答；历史无校验码迁移允许保留冻结分析，新老正文与材料分别比对；逐份组装正文、核对材料及PDF字节均未变。仅兼容流程指纹，不重新认证官方事实或原审批。",
-      "changed_tools": {
-        "profile_store.py": {
-          "before": "7d78ae78c185aa37cb8ba10b306ddf3505717f4c6572bfef8c268a81455df538",
-          "after": "be7eca0205487f28950f9351ee948115ac6bf3b72eca09ed2921ebbe085cefe6"
-        }
-      },
-      "previous_trace_sha256": "7814c5f8e4284ac25723adaf405aca3a07531fee7bc1586318d444323ac9dcda",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "appendix_materials_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-10-30",
-      "kind": "career_input_consumption_compatibility",
-      "reason": "新增新封存求职关键原答的实际消费门禁；历史无校验码迁移允许保留冻结分析，新老正文与材料分别比对；逐份组装正文、核对材料及PDF字节均未变。仅兼容流程指纹，不重新认证官方事实或原审批。",
-      "changed_tools": {
-        "planning_workflow.py": {
-          "before": "9d839c2310d28396340d75733ade67bec8b7067055dd29da218aeec4ab37283a",
-          "after": "76f2cbf4a68ad76eb9ac355e9f592622a02924203bbc8bbc133a0ba2657cd18a"
-        }
-      },
-      "previous_trace_sha256": "2e3664b791f8b570f29ba310153f37cb6fb9cc3d03647c01bd5267031d063625",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "appendix_materials_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-10-31",
-      "kind": "profile_label_uniqueness_compatibility",
-      "reason": "新增派生画像字段名唯一门禁；旧例均无重复，逐份组装正文、核对材料和PDF字节不变，仅兼容流程指纹，不重认证官方事实或原审批。",
-      "changed_tools": {
-        "planning_workflow.py": {
-          "before": "76f2cbf4a68ad76eb9ac355e9f592622a02924203bbc8bbc133a0ba2657cd18a",
-          "after": "32a66006d43469e3893893b30f011c2bc1daee45274263d7acbeaa73f855f3f4"
-        }
-      },
-      "previous_trace_sha256": "39bdf376cd67862b6b1e0826c14e9a1ad14c3133b7a663a4633c9f2d5c00ec9a",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "appendix_materials_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-10-31",
-      "kind": "numeric_inputs_and_quote_punctuation_compatibility",
-      "reason": "操控者核查依赖遍历兼容数值常量、正文引用末尾标点门禁；本例前后核查分组、正文、核对输入和PDF均未改变，仅更新工具指纹与复核绑定，不升级原审批或认证官方原文。",
-      "changed_tools": {
-        "operator_check.py": {
-          "before": "d99826c1cae9514c665edb0b1b6155ea99a0bce19b99a919b9ada81e0b93c0a1",
-          "after": "79a4c46fee21efc47a609a4023d09cf4dd556ab2632a6410b8a93aff353d19a0"
-        },
-        "reader_language.py": {
-          "before": "ccb4d16f5a23fff9e9660c9cf33aa042b81f2e2221dc38bb641079b0d61259b6",
-          "after": "34a64a5989895ee11a166d41ae8a4c6b7b12f2924bb5234ae3b7bb401046bbfc"
-        }
-      },
-      "previous_trace_sha256": "d847d972527b634510735539d4b0a16ab6b711b1f0481e251a9c3b54ac6dbc33",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "checklist_groups_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-10-31",
-      "kind": "cash_answer_preservation_compatibility",
-      "reason": "封存求职问卷可选资金与支出原答保留及消费门禁；本例前后核查分组、正文、核对输入和PDF均未改变，仅更新工具指纹与复核绑定，不升级原审批或认证官方原文。",
-      "changed_tools": {
-        "planning_workflow.py": {
-          "before": "32a66006d43469e3893893b30f011c2bc1daee45274263d7acbeaa73f855f3f4",
-          "after": "f5b6ff37b02b216c144dc29902743285461784b5d1df796862bc2f9379affbab"
-        },
-        "profile_store.py": {
-          "before": "be7eca0205487f28950f9351ee948115ac6bf3b72eca09ed2921ebbe085cefe6",
-          "after": "42218ba8bf34934c9afb4619ec477258cd6e842de7939ca2134f39106ed2cf08"
-        }
-      },
-      "previous_trace_sha256": "b15fbff7ad58a74ab8a9849160ecf8bdbb560bc2a883cc479fc22248b35f8ee9",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "checklist_groups_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-10-31",
-      "kind": "sealed_judgment_and_unit_prose_compatibility",
-      "reason": "新增封存判断整套重复门禁及条件词单位识别；旧无封存例保持冻结，逐份组装正文、核对材料和PDF字节不变，仅兼容流程指纹，不重认证官方事实或原审批。",
-      "changed_tools": {
-        "planning_workflow.py": {
-          "before": "f5b6ff37b02b216c144dc29902743285461784b5d1df796862bc2f9379affbab",
-          "after": "e57a93e1d43ea25b21d37f6d36b040bbf6338c7f38757fee5701c429fa1155bc"
-        },
-        "unit_validation.py": {
-          "before": "9f5df89a101dd684231fe35f8fe931e150127fc698f2ab774b628bc3ffdf093c",
-          "after": "46557d27aea835beb7e246ddfd3fa487520f5fcc77344b210c88dbd070d8b753"
-        }
-      },
-      "previous_trace_sha256": "067f7dffd3ee56d937c69fefc576bd8148f3569f9129f26ec9b7a64071ec7e09",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "appendix_materials_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-11-01",
-      "kind": "single_cn_numeral_excerpt_compatibility",
-      "reason": "摘录数值比对补认紧跟量词的单个中文数字（如“学制三年”），只放宽校验、不参与渲染；正文、核对材料和PDF字节不变，仅兼容流程指纹，不重认证官方事实或原审批。",
-      "changed_tools": {
-        "planning_workflow.py": {
-          "before": "e57a93e1d43ea25b21d37f6d36b040bbf6338c7f38757fee5701c429fa1155bc",
-          "after": "9fff671fa8960d14eb752f632f4ba6b4960ee5a6c6d56dd78993fe6f657f57b3"
-        }
-      },
-      "previous_trace_sha256": "f2c8997d9e5f5bad521221c098ba3a55bdac11dc67b79020b5ab165f1fa5ef11",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "appendix_materials_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
-    },
-    {
-      "date": "2026-11-07",
-      "kind": "planning_intake_concern_compatibility",
-      "reason": "首次咨询原答引用校验兼容复验。逐例重建的正文、数字引用及核对材料一致，原画像、计算、逐句判定与 PDF 保持原快照。此次只登记画像工具版本；原复核结论与交付状态按原记录保留。",
-      "changed_tools": {
-        "profile_store.py": {
-          "before": "42218ba8bf34934c9afb4619ec477258cd6e842de7939ca2134f39106ed2cf08",
-          "after": "7344bd1215457f0678bd805f3fd26f9cb8207e51aa1ee78f2a784ddffbf914f2"
-        }
-      },
-      "previous_trace_sha256": "44d2692e72058af595b1f1e1986274c29b5c1f5471501f99bb47f4cd9c6e1ff5",
-      "assembled_markdown_sha256": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-      "appendix_materials_unchanged": true,
-      "original_artifacts": {
-        "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-        "report.html": "7ffb0b04713dcc3f25d982f2e19a439f5b2d79cd0a6e84e64e50a11bf89e4890",
-        "2027-QZ-S05-report.pdf": "a2767dbe1d24f7e55e18218cc32ad525c10466cf5beb16bcb32545239fa3ab23"
-      }
     }
   ]
 }
