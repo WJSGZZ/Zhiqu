@@ -4,7 +4,7 @@
 |---|---|---|
 | `guangdong_2026_undergrad.csv` | 广东省 2026 年考试录用公务员（省考），每个本科专业能报考的职位数与录用人数 | 广东省委组织部公告附件 1（职位表）、附件 3（专业参考目录）：<https://www.gdzz.gov.cn/public/广东省2026年考试录用公务员公告附件.zip>，转载页 <https://zfsg.gd.gov.cn/zwgk/gggs/content/post_4786683.html>，下载日期 2026-09-29 |
 
-生成：`python3 scripts/civil_service.py 职位表.xls 专业参考目录.xls 输出.csv`。某专业"可报"= 职位学历含本科，且本科专业要求列出了该专业、所属专业类或门类。
+生成：`python3 ../zhiqu/scripts/civil_service.py 职位表.xls 专业参考目录.xls 输出.csv`。某专业"可报"= 职位学历含本科，且本科专业要求列出了该专业、所属专业类或门类。
 
 口径与局限：
 
