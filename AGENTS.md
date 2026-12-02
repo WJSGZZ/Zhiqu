@@ -98,7 +98,7 @@ python3 skills/zhiqu/scripts/check_questionnaire.py   # 改了问卷时：真实
 拿到 PDF 后，先读第 12 节“核对与来源”（旧版报告是正文末尾的“附录：核对材料”）：确认案例号、报告版本、所用画像的时间与指纹，再按节查看本人输入、数字及计算式、反证与限制、未取到的信息。完整画像在 PDF 附件中；附录只列分析实际依赖的输入。PDF 阅读器的附件面板可以取出数据，也可在安装本项目和 PDF 依赖后运行：
 
 ```bash
-python3 skills/zhiqu/scripts/verify_report.py 报告.pdf --extract 新的空目录 --json
+python3 skills/zhiqu-shared/scripts/verify_report.py 报告.pdf --extract 新的空目录 --json
 ```
 
 工具离线检查附件摘要、画像绑定、可提取正文与核对表的一致性，并用项目登记的算法复算计算项；不会联网，也不会执行附件中的代码。提取目录应为新的空目录，已有文件不会被覆盖。`ok: true` 只表示这些内部检查通过，不能证明官方事实真实、规则仍有效或结论一定正确；PDF 未作数字签名，不能据此证明作者身份，也不能抵抗正文、附件和核对清单被一起重做的伪造。

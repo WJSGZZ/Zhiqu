@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 import unicodedata
 
-_basis_spec = importlib.util.spec_from_file_location('zhiqu_export_provenance', Path(__file__).resolve().parents[2] / 'zhiqu/scripts/data_provenance.py')
+_basis_spec = importlib.util.spec_from_file_location('zhiqu_export_provenance', Path(__file__).with_name('data_provenance.py'))
 _basis = importlib.util.module_from_spec(_basis_spec)
 _basis_spec.loader.exec_module(_basis)
 cutoff_rank_gate = _basis.cutoff_rank_gate

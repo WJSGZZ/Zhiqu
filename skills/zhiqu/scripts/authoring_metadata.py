@@ -1,20 +1,11 @@
-"""记录写作模型及实际渲染代码版本；未记录的历史写作模型不能推猜。"""
-import hashlib
+#!/usr/bin/env python3
+"""兼容入口：实现已移到 zhiqu-shared/scripts/authoring_metadata.py，旧命令与导入照常可用。"""
+import importlib.util, runpy, sys
 from pathlib import Path
-
-
-def authoring_errors(case):
-    authoring=case.get('authoring')
-    if not isinstance(authoring,dict) or not isinstance(authoring.get('model'),str) or not authoring['model'].strip():
-        return ['case.json authoring.model：缺写作模型名称与版本；历史模型未知时明确填写“未记录”']
-    return []
-
-
-def trace_metadata(case,renderer_files):
-    errors=authoring_errors(case)
-    if errors:raise ValueError('；'.join(errors))
-    paths=[Path(path) for path in renderer_files]
-    files={path.name:hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
-    version=hashlib.sha256('\n'.join(name+':'+sha for name,sha in sorted(files.items())).encode()).hexdigest()
-    return {'authoring':{'model':case['authoring']['model']},
-            'renderer':{'version':'sha256:'+version,'files_sha256':files}}
+_REAL = Path(__file__).resolve().parents[2] / 'zhiqu-shared' / 'scripts' / Path(__file__).name
+if str(_REAL.parent) not in sys.path: sys.path.append(str(_REAL.parent))
+if __name__ == '__main__':
+    sys.argv[0] = str(_REAL); runpy.run_path(str(_REAL), run_name='__main__')
+else:
+    _spec = importlib.util.spec_from_file_location(__name__, _REAL); _mod = importlib.util.module_from_spec(_spec)
+    sys.modules[__name__] = _mod; _spec.loader.exec_module(_mod)

@@ -226,11 +226,11 @@ review.json 复用高考既有 `independent`、`reviewer`、`date`、`pitfalls`�
 在仓库根目录运行：
 
 ```bash
-python3 skills/zhiqu/scripts/case_check.py <案例目录> --stage 7
-python3 skills/zhiqu/scripts/planning_report.py <案例目录> --profile-version <所用画像文件>
-python3 skills/zhiqu/scripts/case_check.py <案例目录> --stage 9
+python3 skills/zhiqu-shared/scripts/case_check.py <案例目录> --stage 7
+python3 skills/zhiqu-shared/scripts/planning_report.py <案例目录> --profile-version <所用画像文件>
+python3 skills/zhiqu-shared/scripts/case_check.py <案例目录> --stage 9
 # 操控者核查完成、新会话填写复核记录后才可检查真实交付
-python3 skills/zhiqu/scripts/case_check.py <案例目录> --stage 10 --delivery
+python3 skills/zhiqu-shared/scripts/case_check.py <案例目录> --stage 10 --delivery
 ```
 
 `case.json.report_input_usage` 逐条登记本次结论实际依赖的本人输入（`pointer` 指向 `profile_parse.json` 的本人值、`sections` 列使用节、`reason` 说明用途），不能把全问卷塞进附录。`case.json.report_profile` 保存明确选定版本的文件、填写时间、题目指纹与完整SHA256，生成时核对它与解析来源一致；旧文字原样封装为JSON，未知填写时间不补造。

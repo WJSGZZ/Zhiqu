@@ -227,7 +227,7 @@ def check_section_names(root):
                                 f"用编号引用问卷节次，节次会变：{m.group(0)}"))
     # 报告模板与示例正文里同样不能写“问卷第X节”（2026-10 复核发现模板写死了“问卷第九节”）
     from pathlib import Path
-    extra = [f for f in ("skills/zhiqu/scripts/report.py", "skills/zhiqu/scripts/render_report.py") if (Path(root) / f).exists()]
+    extra = [f for f in ("skills/zhiqu-shared/scripts/report.py", "skills/zhiqu-shared/scripts/render_report.py") if (Path(root) / f).exists()]
     extra += sorted(str(p.relative_to(root)) for p in Path(root).glob("skills/*/examples/*/report.json"))
     extra += sorted(str(p.relative_to(root)) for p in Path(root).glob("skills/*/examples/*/report.md"))
     for relpath in extra:
@@ -258,12 +258,12 @@ def _check_gaokao_toc(root, relpath, lines):
     got = re.findall(r"(\d{2})\s*([^\s·]+)", line)
     if [t for _, t in got] != GAOKAO_TITLES or [n for n, _ in got] != [f"{i:02d}" for i in range(1, 13)]:
         out.append((ERROR, relpath, lineno, f"内联目录应为固定的 12 节：{GAOKAO_TITLES}，实际 {[t for _, t in got]}"))
-    rp = os.path.join(root, "skills/zhiqu/scripts/report.py")
+    rp = os.path.join(root, "skills/zhiqu-shared/scripts/report.py")
     if os.path.isfile(rp):
         titles = re.findall(r'sec\("([^"]+)"', open(rp, encoding="utf-8").read())
         titles = [t for i, t in enumerate(titles) if t not in titles[:i]]
         if titles != GAOKAO_TITLES:
-            out.append((ERROR, "skills/zhiqu/scripts/report.py", 1, f"report.py 的章节顺序与固定目录不一致：{titles}"))
+            out.append((ERROR, "skills/zhiqu-shared/scripts/report.py", 1, f"report.py 的章节顺序与固定目录不一致：{titles}"))
     exdir = os.path.join(root, "skills/zhiqu/examples")
     if os.path.isdir(exdir):
         for name in sorted(os.listdir(exdir)):

@@ -15,14 +15,14 @@
 本机命令（仓库根目录运行）：
 
 ```bash
-python3 skills/zhiqu/scripts/profile_store.py new-id grad 2027 --mode formal
-python3 skills/zhiqu/scripts/profile_store.py ingest 2027-YJ-0001 pasted.json
+python3 skills/zhiqu-shared/scripts/profile_store.py new-id grad 2027 --mode formal
+python3 skills/zhiqu-shared/scripts/profile_store.py ingest 2027-YJ-0001 pasted.json
 # 收到加密文本时，用仓库外的私钥解密后存明文
-python3 skills/zhiqu/scripts/profile_store.py ingest 2027-YJ-0001 received.txt --private-key /绝对路径/仓库外/recipient-private.pem
-python3 skills/zhiqu/scripts/profile_store.py latest 2027-YJ-0001
-python3 skills/zhiqu/scripts/profile_store.py diff 2027-YJ-0001
-python3 skills/zhiqu/scripts/case_check.py cases/2027-YJ-0001 --stage 1 --parse-profile
-python3 skills/zhiqu/scripts/profile_store.py report 2027-YJ-0001 cases/2027-YJ-0001/2027-YJ-0001-report.pdf
+python3 skills/zhiqu-shared/scripts/profile_store.py ingest 2027-YJ-0001 received.txt --private-key /绝对路径/仓库外/recipient-private.pem
+python3 skills/zhiqu-shared/scripts/profile_store.py latest 2027-YJ-0001
+python3 skills/zhiqu-shared/scripts/profile_store.py diff 2027-YJ-0001
+python3 skills/zhiqu-shared/scripts/case_check.py cases/2027-YJ-0001 --stage 1 --parse-profile
+python3 skills/zhiqu-shared/scripts/profile_store.py report 2027-YJ-0001 cases/2027-YJ-0001/2027-YJ-0001-report.pdf
 ```
 
 案例号由 `new-id` 在带锁的本机总登记表 `cases.json`（位于本机 cases 目录） 中分配，不重复使用。登记表保存类型、真实/模拟模式、建立时间、各版画像与报告的时间和指纹。明文 JSON 原样保留；加密输入解密后以明文 JSON 保留在 `cases/<编号>/profiles/<安全时间戳>.json`，文件名使用 `2026-10-19T22-37-22+0800.json` 这类无冒号格式（保留小数秒），兼容 Windows；旧的含冒号文件名仍能读取。同一时间已有不同内容则拒绝覆盖。`case.json.profile` 记录当前采用文件与题目指纹；最新填写时间优先，不按文件修改时间选。工具默认只写本机忽略目录，文件权限仅限当前用户；不上传这些案例或登记表。报告指纹用 `report` 登记，不改变报告内容。
@@ -38,7 +38,7 @@ python3 skills/zhiqu/scripts/profile_store.py report 2027-YJ-0001 cases/2027-YJ-
 只填写两三题也可以开始。收到问卷文件或已登记的案例目录，用下面的本机命令读取最新原答；加密文件可按存档命令的方式指定私钥。
 
 ```bash
-python3 skills/zhiqu/scripts/planning_intake.py 本机问卷文件或案例目录
+python3 skills/zhiqu-shared/scripts/planning_intake.py 本机问卷文件或案例目录
 ```
 
 `concern` 是本人最想弄明白的问题（原题号 `worry`）；`answers` 列出其余已答题，保留原题、原值和在问卷里的位置。先看这两处，再按需要看阶段 1 解析；阶段 1 的 `fields` 只映射部分题目，完整作答仍在 `questionnaire.sections`。没有校验的旧 JSON 也按实际作答读取，不从旧版缺题反推当时哪些题可见；纯文字则直接读原话。新版读研和求职问卷用 `intake_mode` 标明 `brief`（短版）或 `full`（完整模式）。信息够不够回答当前问题，要读内容判断。
@@ -54,7 +54,7 @@ python3 skills/zhiqu/scripts/planning_intake.py 本机问卷文件或案例目�
 
 ```bash
 python3 -m pip install cryptography
-python3 skills/zhiqu/scripts/profile_store.py keygen \
+python3 skills/zhiqu-shared/scripts/profile_store.py keygen \
   --private-key /绝对路径/仓库外/recipient-private.pem \
   --public-config assets/profile-recipient.js \
   --recipient-name "知衢顾问" --hostname wjsgzz.github.io
