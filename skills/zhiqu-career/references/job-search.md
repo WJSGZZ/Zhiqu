@@ -44,7 +44,7 @@
 3. **分工写准**：团队或借助AI工具完成的作品，只按本人实际承担的部分写进能力证据；本人说不清原理的实现，不列为本人技能。
 4. **入口**：内推、校友联系、实习中认识的人可以让材料被懂行的人看到，但只列为本人可选的途径；不编造人脉，不把公开内推码当推荐人担保。
 
-报告只说该突出哪类证据、缺哪类证据和怎么补，不逐句改简历。本人想自己动手时，可以给这几个开源工具（第三方，知衢不代做、不上传本人材料）：[Reactive Resume](https://github.com/AmruthPillai/Reactive-Resume)在本机写简历；[OpenResume](https://github.com/xitanggg/open-resume)的解析器看招聘系统大概能读出哪些字段，用来查有没有被读漏；[JobSync](https://github.com/Gsync/jobsync)在本机记投递进度。
+报告只说该突出哪类证据、缺哪类证据和怎么补。想针对某个岗位改简历，用学生自用层（`zhiqu-student`）的简历比对：逐条对照岗位要求，给出只基于本人真实经历的修改建议，不代写。本人想自己动手时，可以给这几个开源工具（第三方，知衢不代做、不上传本人材料）：[Reactive Resume](https://github.com/AmruthPillai/Reactive-Resume)在本机写简历；[OpenResume](https://github.com/xitanggg/open-resume)的解析器看招聘系统大概能读出哪些字段，用来查有没有被读漏；[JobSync](https://github.com/Gsync/jobsync)在本机记投递进度。
 
 做个人案例时，可先读少量目标岗位；若出现不同口径再扩到足够比较的样本。只统计同城市、同岗位层级和同渠道的要求，并标样本数、时间和去重方法；不要为满足固定条数凑库。没有目标岗位原文，就只给探索方法，不给录用概率。
 
