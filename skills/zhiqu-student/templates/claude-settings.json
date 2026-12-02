@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "ask": ["Bash(*archive.py accept*)", "Bash(*archive.py restore*)"],
+    "deny": ["Edit(/档案/**)"]
+  }
+}
