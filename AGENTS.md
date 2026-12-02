@@ -67,6 +67,7 @@ python3 skills/zhiqu/scripts/validate_data.py          # 改了数据时
 python3 skills/zhiqu-shared/scripts/audit_generations.py  # 发布新一代教育库后：旧审计库不得堆积（有可清理文件则退出码 1）
 python3 skills/zhiqu/scripts/check_layout.py 报告.pdf  # 版面自检（生成 PDF 时已自动运行，失败即报错）
 python3 skills/zhiqu/scripts/check_questionnaire.py   # 改了问卷时：真实浏览器展开全部条件题，查控件贴边、重叠和溢出（需 playwright）
+python3 skills/zhiqu-shared/scripts/profile_store.py question-map  # 改了问卷时：重新生成随技能分发的控件到题目对照表（测试会比对）
 ```
 
 - 改了计算逻辑：重跑受影响的示例，核对报告数字，更新测试基准。

@@ -22,7 +22,7 @@
     "check_demos.py": "67d4edc1cd737beeb6729783a736e667a97c12d8f7de2de673632d9d5c3370b8",
     "report.py": "c1a2e82e6ce5fb9fefd866e14679a24f1ad5dcdcf56e2bdc1d578668d10e1cd8",
     "render_report.py": "17c81658af1834fc1216d61ca3c11070934229a74d8d1175a1602a348ffd1c0f",
-    "profile_store.py": "7344bd1215457f0678bd805f3fd26f9cb8207e51aa1ee78f2a784ddffbf914f2",
+    "profile_store.py": "f6b8c7102fede09a72ff85154c5e1405c067e52ae3bbd811c2c723ad710d5f95",
     "claim_guards.py": "54bab4d942fafd148190df73cad34805538662b0a152ec5701c8a960e28dbd1d",
     "source_authentication.py": "b18201e997e0b4ca33c879979bc03f81deab1ea5edbbbc74cab6bf622821f278",
     "official_source_audit.py": "458d9538d6316a01c53bf392318ceca3a39763c9ef514ff7897f6c28adf6ed62",
@@ -498,8 +498,8 @@
   ],
   "artifacts": {
     "report.md": "8dd0ba3d6bb84baacb05c1e5272f04bd89a83de4f111127c4e5dca4e4ebf1628",
-    "report.html": "1b683bc3867e811af980a0320c3421b43510ca7f48a6e18ecf576f59a8296736",
-    "2028-YJ-S02-report.pdf": "0c74772a334221da8a6e70e5e0b0d1111eed6e2fda4fdb617cbeccf96da98a50"
+    "report.html": "071027c381f13e1d97dc46b36ec14a271af456e92b1d94a81985b078af156b25",
+    "2028-YJ-S02-report.pdf": "d1fb12e88570347a9a91c15e8f8190f01b1bf49286645dbc8feda476c44bda64"
   },
   "delivery_status": "awaiting_operator_and_independent_review",
   "authoring": {
@@ -537,13 +537,13 @@
   "regeneration_history": [
     {
       "date": "2026-12-02",
-      "reason": "读研、求职所需的生成与核对工具原样移到 zhiqu-shared/scripts，三版共用的“统一呈现与术语”移到 zhiqu-shared/references/report-style.md；规则快照路径与少数工具内容随之变化，真实重渲染。report.md、输入、数字不变，生成时刻如实更新，不冒重核官方事实或原审批。",
-      "baseline_commit": "96baebd",
-      "previous_trace_sha256": "2661539a6843ac93dbf3460b50b87aa5fc2399ae0e05495294a5860032235f76",
+      "reason": "画像解析改读随技能分发的控件对照表 zhiqu-shared/references/question-map.json，不再读仓库根目录问卷HTML（学生版安装后没有HTML）；profile_store.py 指纹随之变化，真实重渲染。解析结果逐字节不变，report.md、输入、数字不变，生成时刻如实更新，不冒重核官方事实或原审批。",
+      "baseline_commit": "8c21289",
+      "previous_trace_sha256": "b8de449364bd4e843765e852d7c8652bc5e7753f981c1362b9f2a5590c3ec4c7",
       "previous_artifacts": {
         "report.md": "8dd0ba3d6bb84baacb05c1e5272f04bd89a83de4f111127c4e5dca4e4ebf1628",
-        "report.html": "8702f3f6e692420574312ee93b9194c16d546ed6d353e6c039794ed4ff933fa8",
-        "2028-YJ-S02-report.pdf": "f7fff2fe82ae975e16f3355da6e0c0f0b5fa22221e6aa77e2d183cecb0e429d8"
+        "report.html": "1b683bc3867e811af980a0320c3421b43510ca7f48a6e18ecf576f59a8296736",
+        "2028-YJ-S02-report.pdf": "0c74772a334221da8a6e70e5e0b0d1111eed6e2fda4fdb617cbeccf96da98a50"
       },
       "historical_compatibility_records": "见baseline_commit中同路径旧trace，不将旧兼容工具冒作本次生成器。"
     }

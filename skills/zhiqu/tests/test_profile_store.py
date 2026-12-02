@@ -847,8 +847,15 @@ class ProfileStore(unittest.TestCase):
         self.assertIsNone(body['value'])
         self.assertIn('不想说', body['quote'])
 
+    def test_committed_question_map_matches_questionnaires(self):
+        # Installed skills have no repo-root HTML; a questionnaire edit must regenerate the shipped map.
+        committed = json.loads(store.QUESTION_MAP.read_text(encoding='utf-8'))
+        self.assertEqual(committed, store.question_map_from_html(),
+                         '问卷改了但对照表没更新：运行 python3 skills/zhiqu-shared/scripts/profile_store.py question-map')
+
     def test_career_questionnaire_controls_map_to_their_questions(self):
         mapping = store.QuestionMap(); mapping.feed((store.REPO / 'career.html').read_text(encoding='utf-8'))
+        self.assertEqual(mapping.mapping, store.question_map('career'))
         # Per-exam language controls belong to the one language question; the old shared ones are gone.
         for key in ('cet4_score', 'cet4_status', 'cet4_month', 'cet6_score', 'cet6_status', 'cet6_month',
                     'other_language', 'other_language_status', 'other_language_month'):

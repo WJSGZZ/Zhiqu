@@ -302,9 +302,9 @@
       "report_versions": [
         {
           "file": "skills/zhiqu-career/examples/2027-QZ-S02/2027-QZ-S02-report.pdf",
-          "generated_at": "2026-12-02T16:31:23+08:00",
+          "generated_at": "2026-12-02T16:41:33+08:00",
           "version": "1",
-          "sha256": "99315ec926b9b10ed504c042a533e8d925b2789a6aaf7e39a0e5ef194c3f8826",
+          "sha256": "262615cbc60df9ab18f14e1619d9404bae4d91bcbfb84357fcd128138aa793ba",
           "profile_sha256": "e985adff4dc5eb31443eef9a859f0e7955f84936dd8dab27a61b56e4b2e50d29"
         }
       ]
@@ -350,9 +350,9 @@
       "report_versions": [
         {
           "file": "skills/zhiqu-career/examples/2027-QZ-S05/2027-QZ-S05-report.pdf",
-          "generated_at": "2026-12-02T16:31:28+08:00",
+          "generated_at": "2026-12-02T16:41:37+08:00",
           "version": "1",
-          "sha256": "cf1f03de137003ebc9342a5758d28b77a4b5a1d44347f762c6664a8c42af8118",
+          "sha256": "8dd9e74cc1a524edfadd32850b753e6a08e7482e7b32ac38c632f87e0ec9e8a3",
           "profile_sha256": "f8c7a4b076a64c168d303710ea8836b70a79ffe5d53ce7521045bfe4ae4c2d1f"
         }
       ]
@@ -372,9 +372,9 @@
       "report_versions": [
         {
           "file": "skills/zhiqu-career/examples/2027-QZ-S01/2027-QZ-S01-report.pdf",
-          "generated_at": "2026-12-02T16:31:35+08:00",
+          "generated_at": "2026-12-02T16:41:27+08:00",
           "version": "1",
-          "sha256": "87553a20bd59266b3abc805c9a17b386309fc00aa3e0cf262bd62ee3d563ca3b",
+          "sha256": "57fa8c788b7edbb065c4595dec51c2d8f965f04f5de198aaa057af5007aa0bad",
           "profile_sha256": "0a6cb6835c42b9e3a0e18679bd40d3c99c433453287f9e2a231e357647a858d9"
         }
       ]
@@ -420,9 +420,9 @@
       "report_versions": [
         {
           "file": "skills/zhiqu-grad/examples/2028-YJ-S02/2028-YJ-S02-report.pdf",
-          "generated_at": "2026-12-02T16:31:19+08:00",
+          "generated_at": "2026-12-02T16:41:22+08:00",
           "version": "1",
-          "sha256": "0c74772a334221da8a6e70e5e0b0d1111eed6e2fda4fdb617cbeccf96da98a50",
+          "sha256": "d1fb12e88570347a9a91c15e8f8190f01b1bf49286645dbc8feda476c44bda64",
           "profile_sha256": "b04770d7a2589f2dbe7b35a80efaad8953b8db8666a26db85875f82cfc9eaf72"
         }
       ]
@@ -442,9 +442,9 @@
       "report_versions": [
         {
           "file": "skills/zhiqu-grad/examples/2027-YJ-S01/2027-YJ-S01-report.pdf",
-          "generated_at": "2026-12-02T16:30:32+08:00",
+          "generated_at": "2026-12-02T16:41:11+08:00",
           "version": "1",
-          "sha256": "ce64b37fa536c4be0dffb669221dcaeb42d6dd426562f4e3b08ce0e3bc9735aa",
+          "sha256": "92da4934dcb6d8e3a1ce983f76e46d9dd00bf7627ddc0336470631c705e5eda9",
           "profile_sha256": "432626de4888a0d461edc284e9c475796e8d96ce33683030143dcd3f896be032"
         }
       ]
@@ -486,9 +486,9 @@
       "report_versions": [
         {
           "file": "skills/zhiqu-grad/examples/2027-YJ-S05/2027-YJ-S05-report.pdf",
-          "generated_at": "2026-12-02T16:31:13+08:00",
+          "generated_at": "2026-12-02T16:41:16+08:00",
           "version": "1",
-          "sha256": "8838dd7f062bdcc93c3fe2144013d26d0f867b212c5bd61f9b956bd80940d942",
+          "sha256": "19500629e29c7f09c3799992e92c7c3945ff58a22a37b5fe7b95a31596f121c5",
           "profile_sha256": "af232e95b42de1286681d5b04d706bbd8d16d3dd86cfe304a7d87e5a6bfcab88"
         }
       ]

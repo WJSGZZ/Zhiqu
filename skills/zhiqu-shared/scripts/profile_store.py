@@ -7,6 +7,7 @@ new-id grad 2027 --mode formal       分配并占用案例号
  diff 2027-YJ-0001                  按题目 id 对比最近两版
  parse <案例目录> [--replace]        优先 JSON 生成字段；旧文字仍需人工解析
  report 2027-YJ-0001 2027-YJ-0001-report.pdf  登记本机报告版本，不生成报告
+ question-map                       改问卷后，在仓库里重新生成控件到题目的对照表
 
 各命令可用 --root 指定本机案例根目录；真实资料不得进入受版本管理的目录。
 """
@@ -391,6 +392,23 @@ class QuestionMap(HTMLParser):
             if self.stack[i][0]==tag:self.stack=self.stack[:i];break
 
 
+# 控件名到所属题目的对照表随技能一起分发，安装后的副本没有仓库根目录的问卷 HTML。
+QUESTION_MAP = Path(__file__).resolve().parents[1]/'references'/'question-map.json'
+
+
+def question_map_from_html(repo=REPO):
+    """从仓库根目录的三份问卷生成对照表；改了问卷要运行 question-map 重新生成。"""
+    result={'说明':'由 profile_store.py question-map 从仓库根目录 gaokao/grad/career.html 生成，勿手改；改问卷后重新生成。'}
+    for kind in HEADERS:
+        mapping=QuestionMap();mapping.feed((Path(repo)/(kind+'.html')).read_text(encoding='utf-8'))
+        result[kind]=dict(sorted(mapping.mapping.items()))
+    return result
+
+
+def question_map(kind):
+    return json.loads(QUESTION_MAP.read_text(encoding='utf-8'))[kind]
+
+
 def _income_unresolved(value):
     # Explicit unresolved/refusal openings may continue with an explanation,
     # with or without punctuation. Exclude known word-internal false prefixes.
@@ -463,14 +481,14 @@ def build_parse(raw,kind):
     data=parse_profile(raw)
     if kind not in HEADERS or data and data['zhiqu']!=kind:raise ValueError('登记与画像类型不一致')
     if data is None:return None
-    mapping=QuestionMap();mapping.feed((REPO/(kind+'.html')).read_text())
+    mapping=question_map(kind)
     given=items(data);fields=[];missing=[]
     for name,category,*keys in FIELD_MAP[kind]:
         # Optional extension: append only when this question was in the submission.
         if kind=='grad' and (name=='最迟开始挣钱年份' or name in dict(GRAD_EXAM_ANSWERS)) and keys[0] not in given:continue
         if kind=='career' and name=='工作边界原答' and not any(k in given for k in keys):continue
         if kind=='career' and name in {x[0]for x in CAREER_ORIGINAL_ANSWERS} and keys[0]not in given:continue
-        refs=list(dict.fromkeys(mapping.mapping.get(k,k) for k in keys));values={k:given[k]['a'] for k in refs if k in given and 'a' in given[k]}
+        refs=list(dict.fromkeys(mapping.get(k,k) for k in keys));values={k:given[k]['a'] for k in refs if k in given and 'a' in given[k]}
         if name=='优先级' and data['rank']:values={'priority':data['rank']}
         # A refused/unknown answer is retained verbatim but cannot become a known constraint.
         unknown={'不想说','不清楚','不确定','还没想','还没想好','不知道','不了解','还没定','还没和家里谈','要和家里商量','不确定，请帮我算'}
@@ -640,12 +658,14 @@ def main():
         else:p.add_argument('case_id')
         if cmd in ('ingest','report'):p.add_argument('file',type=Path)
         if cmd=='diff':p.add_argument('--old');p.add_argument('--new')
+    sub.add_parser('question-map');
     p=sub.add_parser('parse');p.add_argument('case_dir',type=Path);p.add_argument('--replace',action='store_true')
     p=sub.add_parser('keygen');p.add_argument('--private-key',type=Path,required=True);p.add_argument('--public-config',type=Path,required=True);p.add_argument('--recipient-name',default='知衢顾问');p.add_argument('--hostname',default='wjsgzz.github.io')
     sub.choices['ingest'].add_argument('--private-key',type=Path)
     args=parser.parse_args()
     try:
-        if args.command=='keygen':result=keygen(args.private_key,args.public_config,args.recipient_name,args.hostname)
+        if args.command=='question-map':QUESTION_MAP.write_text(json.dumps(question_map_from_html(),ensure_ascii=False,indent=2)+'\n',encoding='utf-8');result={'written':str(QUESTION_MAP)}
+        elif args.command=='keygen':result=keygen(args.private_key,args.public_config,args.recipient_name,args.hostname)
         elif args.command=='new-id':result=new_id(args.root,args.kind,args.year,args.mode)
         elif args.command=='ingest':result=ingest(args.root,args.case_id,args.file.read_text(encoding='utf-8'),private_key=args.private_key)
         elif args.command=='latest':info,raw=latest(args.root,args.case_id);result={**info,'raw':raw}

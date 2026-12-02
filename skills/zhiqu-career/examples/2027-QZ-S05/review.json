@@ -767,6 +767,17 @@
         "report_trace.json"
       ],
       "reason": "生成与核对工具原样移到 zhiqu-shared/scripts，三版共用的“统一呈现与术语”移到 zhiqu-shared/references/report-style.md；规则快照路径和少数工具内容变化后真实重渲染。report.md、输入、计算与逐句判定不变，HTML/PDF 只差生成时刻；原复核结论与交付状态按原记录保留。"
+    },
+    {
+      "date": "2026-12-02",
+      "by": "Claude（解析对照表随技能分发，未重新评审内容）",
+      "files": [
+        "2027-QZ-S05-report.pdf",
+        "claim_check.json",
+        "report.html",
+        "report_trace.json"
+      ],
+      "reason": "画像解析改读随技能分发的 zhiqu-shared/references/question-map.json（学生版安装后没有仓库问卷HTML），profile_store.py 指纹变化后真实重渲染。解析结果、report.md、输入、计算与逐句判定不变，HTML/PDF 只差生成时刻；原复核结论与交付状态按原记录保留。"
     }
   ],
   "review_history": [
@@ -3030,11 +3041,11 @@
     "claim_check": "ok:true，errors []"
   },
   "snapshot": {
-    "2027-QZ-S05-report.pdf": "cf1f03de137003ebc9342a5758d28b77a4b5a1d44347f762c6664a8c42af8118",
+    "2027-QZ-S05-report.pdf": "8dd9e74cc1a524edfadd32850b753e6a08e7482e7b32ac38c632f87e0ec9e8a3",
     "calculations.json": "89d7a293fd6780b562866f4871846b19130b0d86e79cb9f9c233e572cbae5b5d",
     "candidates.json": "ea8bbcb101fc7dc899ec1137e869654c3b9e85d79d8229e4de8115418467aeae",
     "case.json": "79136c0287d7e845b2308724e997d90b3b7a805e4fe2843da189774d6ec93a6e",
-    "claim_check.json": "990b925ed5451eea54e5ba0760e346c9631a34ac9724d3c22fcf87c15bbc71a7",
+    "claim_check.json": "28856043e0e5f0d05a795c98e667290b5136c750b7c2bed13e652b74eafff1b7",
     "directions.json": "2d709b22623617481aefa804b96da5c5d274812758094bb921c173d0466c29df",
     "evidence.json": "8c97b5ec4dd2e295bbf4a8eaa9372acfd30f2fcc1615cc5810525fdbbb596d59",
     "judgment.json": "89e67d8e39d0666399d8b470809425420fb18271c756578790e08248301ec3ff",
@@ -3043,9 +3054,9 @@
     "profile-supplement.txt": "247f31f22f4c9a6c33394b5b25e3b37ef21c19fd3b9c12a70a83839f7976b026",
     "profile.json": "f8c7a4b076a64c168d303710ea8836b70a79ffe5d53ce7521045bfe4ae4c2d1f",
     "profile_parse.json": "abe812515ea2a27d78209f08c28c8bdde0a5c10d1672ef0983d66d68c6eece1a",
-    "report.html": "d64d6026048f16e1a2a0f0ef025c172fcd9dd7cec3d549e51bc31e8935157e7b",
+    "report.html": "22fe0e132b1167229cd5a941529a858dde2137e7d7060996fed1f236714168a7",
     "report.md": "90ff1e8ce1555a081d376dbea69e831d6f8788393724d3db9bdb8189646a6262",
-    "report_trace.json": "47e741689d3c2c20ef9218e71c8e63ae6edadca36c9a823f20c262b8cb3d71d8",
+    "report_trace.json": "9d469be0d3ea29a24986819017928dd374f6f2b05efa2a144ab35cf4ba14d41d",
     "rules_check.json": "b45b1313cf295a6e320d32afce13a0b93b9b0e54e8b46d8d3cf2d6329732a40b"
   }
 }
