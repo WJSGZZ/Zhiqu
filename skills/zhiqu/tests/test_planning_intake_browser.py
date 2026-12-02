@@ -86,7 +86,7 @@ class PlanningIntakeBrowserTests(unittest.TestCase):
     def test_switching_modes_preserves_details_but_a_changed_condition_clears_them(self):
         for kind, trigger, initial, changed, detail in (
             ('grad', 'stage', '已有录取在比较', '还在考虑要不要读研', 'offers'),
-            ('career', 'degree', '其他', '本科', 'degree_other'),
+            ('career', 'job_stage', '已经在面试', '还没开始', 'applied_roles'),
         ):
             with self.subTest(kind=kind):
                 page = self.open_form(kind)
@@ -112,3 +112,75 @@ class PlanningIntakeBrowserTests(unittest.TestCase):
                 page.get_by_role('button', name='完整问卷').click()
                 page.locator(f'input[name="{trigger}"][value="{initial}"] + span').click()
                 self.assertEqual(page.locator(f'#{detail}').input_value(), '')
+
+    def test_choosing_other_in_short_form_opens_its_text_box(self):
+        # 先答几题里选了“其他”，必须能接着写明是什么；否则点了像没反应，画像里也只剩“其他”。
+        page = self.open_form('career')
+        self.assertEqual(page.get_by_role('button', name='先答几题').get_attribute('aria-pressed'), 'true')
+        self.assertFalse(page.locator('#degree_other').is_visible())
+        page.locator('input[name="degree"][value="其他"] + span').click()
+        self.assertTrue(page.locator('#degree_other').is_visible())
+        page.locator('#degree_other').fill('高职本科在读')
+        _, profile = self.copy(page)
+        self.assertIn('高职本科在读', json.dumps(profile, ensure_ascii=False))
+        self.assertNotIn('degree_other', profile['collapsed'])
+
+    def test_mode_buttons_stay_put_and_intro_card_shows_in_both_modes(self):
+        # 说明卡在两种模式下都显示，按钮上方内容不变，所以来回切换时按钮不上下跳。
+        for kind in ('grad', 'career'):
+            for width, height in ((1280, 900), (375, 812)):
+                with self.subTest(kind=kind, width=width):
+                    page = self.open_form(kind)
+                    page.set_viewport_size({'width': width, 'height': height})
+                    page.evaluate('window.scrollTo(0, 0)')
+                    tops = []
+                    for name in ('完整问卷', '先答几题', '完整问卷'):
+                        button = page.get_by_role('button', name=name)
+                        tops.append(button.evaluate('b => b.getBoundingClientRect().top + scrollY'))
+                        button.click()
+                        self.assertTrue(page.locator('.intro').is_visible())
+                        self.assertTrue(page.locator('.intro .how').is_visible())
+                    tops.append(page.get_by_role('button', name='完整问卷').evaluate('b => b.getBoundingClientRect().top + scrollY'))
+                    self.assertEqual(len(set(tops)), 1, tops)
+
+    def test_placeholders_fit_and_every_box_in_a_multi_box_question_is_named(self):
+        # 手机和电脑宽度下，单行框的提示文字不能被截断；一题多个框时，每个框都要有能看见、能被读屏读到的名字。
+        for kind in ('gaokao', 'grad', 'career'):
+            for width, height in ((1280, 900), (375, 812)):
+                with self.subTest(kind=kind, width=width):
+                    page = self.browser.new_page(viewport={'width': width, 'height': height})
+                    self.addCleanup(page.close)
+                    page.route('https://**/*', lambda route: route.abort())
+                    page.goto((ROOT / f'{kind}.html').as_uri() + '?view=full')
+                    page.add_style_tag(content='[hidden]{display:block!important}.followup{display:block!important}')
+                    problems = page.evaluate("""() => {
+                      const out = [], ctx = document.createElement('canvas').getContext('2d');
+                      for (const el of document.querySelectorAll('input[placeholder]:not([placeholder=""])')) {
+                        const cs = getComputedStyle(el); ctx.font = cs.font;
+                        const room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+                        if (el.clientWidth && ctx.measureText(el.placeholder).width > room) out.push('cut: ' + el.id + ' ' + el.placeholder);
+                      }
+                      for (const q of document.querySelectorAll('.q')) {
+                        const boxes = [...q.querySelectorAll('input:not([type=radio]):not([type=checkbox]),textarea')].filter(i => i.closest('.q') === q);
+                        if (boxes.length < 2) continue;
+                        for (const el of boxes) {
+                          const named = (el.id && document.querySelector('label[for="' + el.id + '"]')) || el.getAttribute('aria-label') ||
+                            (el.getAttribute('aria-labelledby') || '').split(' ').some(id => { const t = document.getElementById(id); return t && t.textContent.trim(); });
+                          if (!named) out.push('unnamed: ' + el.id);
+                        }
+                      }
+                      return out;
+                    }""")
+                    self.assertEqual(problems, [])
+
+    def test_tag_line_stays_on_one_line(self):
+        for kind in ('gaokao', 'grad', 'career'):
+            for width, height in ((1280, 900), (375, 812)):
+                with self.subTest(kind=kind, width=width):
+                    page = self.browser.new_page(viewport={'width': width, 'height': height})
+                    self.addCleanup(page.close)
+                    page.route('https://**/*', lambda route: route.abort())
+                    page.goto((ROOT / f'{kind}.html').as_uri())
+                    lines = page.evaluate("""() => { const t = document.querySelector('.hero .tag');
+                      return Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)); }""")
+                    self.assertEqual(lines, 1)

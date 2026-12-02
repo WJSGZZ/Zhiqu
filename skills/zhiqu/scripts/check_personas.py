@@ -71,6 +71,24 @@ FORM_SECTION_HISTORY = {
 }
 
 
+# The 2026-11-08 wording pass unified optional markers across the three forms.
+# Frozen examples keep the question text they were answered with.
+FORM_QUESTION_HISTORY = {
+    ('career', 'ab439b1f', 'name'): '怎么称呼你？（可留空）',
+    ('career', 'ab439b1f', 'certs'): '证书与技能（可多选）（选填）',
+    ('career', 'ab439b1f', 'hard_limits'): '哪几项是不能让步的底线（可多选，也可以不选）（选填）',
+    ('career', 'ab439b1f', 'limitation'): '身体条件对岗位可能有哪些限制（可多选）（选填）',
+    ('career', 'ab439b1f', 'target_salary'): '期望月薪（税前，元）（选填）',
+    ('grad', '8bcf0611', 'fam_worry'): '家里最担心的是什么？（选填多选，可选“不想说”）',
+    ('grad', '8bcf0611', 'family'): '家里对你读研的期望（选填，不想说可留空）',
+    ('grad', '8bcf0611', 'ky_history'): '考过几次、成绩与这次准备改变什么？（首次备考可写首次）',
+    ('grad', '8bcf0611', 'ky_special'): '以下情况是否符合？（选填多选，影响规则核对）',
+    ('grad', '8bcf0611', 'money'): '读研期间每年能落实的总支出（学费加生活费；选填）',
+    ('grad', '8bcf0611', 'name'): '怎么称呼你？（可留空）',
+    ('grad', '8bcf0611', 'rank_in_major'): '专业排名（知道就写）',
+}
+
+
 def profile_errors(data,questions,kind):
     errors=[]
     if not isinstance(data,dict):return ['画像须为 JSON 对象']
@@ -90,7 +108,7 @@ def profile_errors(data,questions,kind):
             if not q:errors.append('未知题号：'+str(qid));continue
             if qid in seen:errors.append('重复作答：'+qid)
             seen.add(qid)
-            if item.get('q')!=q['q']:errors.append(qid+'：题干与问卷原文不同')
+            if item.get('q')!=FORM_QUESTION_HISTORY.get((kind,data.get('form'),qid),q['q']):errors.append(qid+'：题干与问卷原文不同')
             expected_section=FORM_SECTION_HISTORY.get((kind,data.get('form'),qid),q['section'])
             if section.get('title')!=expected_section:errors.append(qid+'：章节与问卷不同')
             if item.get('a') in (None,'',[],{}):errors.append(qid+'：空作答应记缺项')

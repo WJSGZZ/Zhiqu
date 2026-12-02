@@ -50,7 +50,7 @@ body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-heigh
 .intake-brief .section:not(:has([data-intake-core])),
 .intake-brief .followup:not(:has([data-intake-core])),
 .intake-brief .q:not([data-intake-core]),.intake-brief .prog,
-.intake-brief .badge,.intake-brief .section .sec-why,.intake-brief .intro{display:none;}
+.intake-brief .badge,.intake-brief .section .sec-why{display:none;}
 .section{margin:0 0 22px;}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:32px 34px 30px;}
 .card:focus-within{border-color:var(--green-line);}

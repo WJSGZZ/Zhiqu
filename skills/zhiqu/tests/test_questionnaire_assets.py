@@ -264,7 +264,8 @@ class QuestionnaireAssets(unittest.TestCase):
         for name, raw in pages.items():
             with self.subTest(name=name):
                 # Birthplace (and the bazi-only sex choice) are only useful once a birth time is given.
-                self.assertRegex(raw, r'<div data-show-when="birthtime=\*"><input type="text" id="birthplace"')
+                # 出生地仍只在填了出生时间后出现；框前允许一个可见标签。
+                self.assertRegex(raw, r'<div data-show-when="birthtime=\*">(?:<label for="birthplace">[^<]+</label>)?<input type="text" id="birthplace"')
                 if 'name="bz_sex"' in raw:
                     gated = raw[raw.index('data-show-when="birthtime=*"'):]
                     self.assertLess(gated.index('name="bz_sex"'), gated.index('</div></div>'))
@@ -300,6 +301,93 @@ class QuestionnaireAssets(unittest.TestCase):
                     self.assertTrue(any(re.fullmatch(r'assets/' + re.escape(asset) + r'\?v=[A-Za-z0-9._-]+', target) for target in p.assets))
                 for target in p.assets:
                     self.assertTrue((ROOT / target.split('?', 1)[0]).is_file())
+
+    def test_short_form_other_choice_keeps_its_text_box(self):
+        # “先答几题”只显示带 data-intake-core 的题。核心题里选了“其他”，写明“其他是什么”
+        # 的追问也必须是核心题，否则点了“其他”页面毫无反应。
+        class Scan(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.stack = []; self.core_names = set(); self.other_boxes = []
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                in_core = any(a.get('_core') for a in self.stack)
+                if tag == 'div':
+                    if 'q' in attrs.get('class', '').split() and 'data-intake-core' in attrs:
+                        attrs['_core'] = True
+                    cond = next((attrs[k] for k in ('data-show-when', 'data-when') if k in attrs), None)
+                    if cond:
+                        attrs['_cond'] = cond
+                    if 'q' in attrs.get('class', '').split():
+                        conds = [a['_cond'] for a in self.stack if '_cond' in a]
+                        self.other_boxes.append((attrs.get('data-profile-id'), conds, 'data-intake-core' in attrs))
+                    self.stack.append(attrs)
+                elif tag in ('input', 'textarea') and in_core:
+                    self.core_names.add(attrs.get('name') or attrs.get('id'))
+            def handle_endtag(self, tag):
+                if tag == 'div':
+                    self.stack.pop()
+        checked = 0
+        for name in ('grad', 'career'):
+            with self.subTest(name=name):
+                scan = Scan(); scan.feed((ROOT / (name + '.html')).read_text(encoding='utf-8'))
+                self.assertTrue(scan.core_names)
+                for qid, conds, core in scan.other_boxes:
+                    for cond in conds:
+                        groups = list(condition_groups(cond))
+                        if all(field in scan.core_names and values == ['其他'] for field, values in groups):
+                            checked += 1
+                            self.assertTrue(core, f'{name}: 选“其他”后的 {qid} 在先答几题里被隐藏')
+        self.assertGreater(checked, 0)
+
+    def test_placeholders_are_examples_not_instructions(self):
+        # 提示文字一打字就消失：只放“例如：”开头的格式示例，填写说明放进标签或标签下的小字。
+        for name in PAGES:
+            with self.subTest(name=name):
+                raw = (ROOT / (name + '.html')).read_text(encoding='utf-8')
+                for text in re.findall(r'placeholder="([^"]*)"', raw):
+                    if not text:
+                        continue
+                    self.assertTrue(text.startswith('例如：'), f'{name}: {text}')
+                    for banned in ('留空', '写在这里', '选填', '即可'):
+                        self.assertNotIn(banned, text, f'{name}: {text}')
+
+    def test_three_questionnaires_share_one_skeleton(self):
+        # 三份问卷同一套骨架，只换内容：标题区四件、说明卡三句、同样的漏答提示和“选填”写法。
+        last = '<p><span class="how">最后一步</span>点“复制我的画像”，发给帮你做规划的人。</p>'
+        shared = {}
+        for name in PAGES:
+            with self.subTest(name=name):
+                raw = (ROOT / (name + '.html')).read_text(encoding='utf-8')
+                hero = re.search(r'<div class="hero">(.*?)</div>', raw, re.S).group(1)
+                self.assertEqual(re.findall(r'<(p|h1) class="([^"]*)"|<(h1)>', hero),
+                                 [('p', 'eyebrow', ''), ('', '', 'h1'), ('p', 'motto', ''), ('p', 'tag', '')])
+                self.assertRegex(hero, r'<p class="eyebrow">知衢 · \S+版</p>')
+                tag = re.search(r'<p class="tag">([^<]*)</p>', hero).group(1)
+                self.assertTrue(tag.endswith('都适用。'), tag)
+                self.assertNotIn('分钟', tag)   # 没有实测的填写时长，三页都不写
+                self.assertEqual(raw.count('<div class="intro">'), 1)
+                intro = re.search(r'<div class="intro">(.*?)</div>', raw, re.S).group(1)
+                parts = re.findall(r'<(p|hr)\b[^>]*>', intro)
+                self.assertEqual(parts, ['p', 'p', 'hr', 'p'], intro)
+                self.assertIn('<p class="lede">', intro)
+                self.assertIn(last, intro)
+                warn = re.search(r'<div class="warn" id="warn">(.*?)</div>\s*</div>', raw, re.S).group(1)
+                msg = re.search(r"getElementById\('warnMsg'\)\.textContent=([^;]*);", raw).group(1)
+                shared.setdefault('warn', set()).add(re.sub(r'\s+', ' ', warn))
+                shared.setdefault('msg', set()).add(msg)
+                for body in re.findall(r'<section class="section"[^>]*>(.*?)</section>', raw, re.S):
+                    self.assertEqual(body.count('class="sec-why"'), 1)
+                for label in re.findall(r'class="q-label"[^>]*>(.*?)</div>', raw, re.S):
+                    plain = re.sub(r'<span class="opt-note">[^<]*</span>', '', label)
+                    self.assertNotRegex(plain, r'（[^（）]*选填[^（）]*）\s*$', label)
+                    # 两个括号连着读起来别扭：补充说明改用逗号或冒号接在正文里。
+                    self.assertNotIn('）（', re.sub(r'<[^>]+>', '', label).strip(), label)
+                for note in re.findall(r'<span class="opt-note">([^<]*)</span>', raw):
+                    self.assertFalse(any(word in note for word in ('可留空', '知道就写', '可不填')), note)
+                    if '填' in note:
+                        self.assertTrue(note.startswith('（选填'), note)
+        self.assertEqual(len(shared['warn']), 1)
+        self.assertEqual(len(shared['msg']), 1)
 
     def test_stable_question_ids_and_shared_json_copy_only(self):
         for name in PAGES:

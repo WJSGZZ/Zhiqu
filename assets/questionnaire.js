@@ -184,9 +184,10 @@
       planningBrief=mode==='brief';
       document.body.classList.toggle('intake-brief',planningBrief);
       buttons.forEach(function(btn,i){ btn.setAttribute('aria-pressed',String(modes[i][0]===mode)); });
+      // One line each: what this mode asks for, and when to switch.
       hint.textContent=planningBrief
-        ? '想到多少就填多少，复制时只带上这里的题。' + (kind==='grad'?'已有目标学校或录取？可以切到完整问卷。':'已有目标岗位或 offer？可以切到完整问卷。')
-        : '按自己的情况填写，拿不准的题可以跳过。切换填写方式会保留已填内容。';
+        ? (kind==='grad'?'只答几题。已有目标学校或录取，换完整问卷。':'只答几题。已有目标岗位或 offer，换完整问卷。')
+        : (kind==='grad'?'会问到花费、答复期限和语言，说不清的可以留空。':'会问到岗位要求、报考条件、薪酬和工时，说不清的可以留空。');
       hideWarn();
       document.getElementById('output').classList.remove('show');
       document.getElementById('summary').value='';
