@@ -123,7 +123,7 @@ class StudentArchiveTests(unittest.TestCase):
 
     def test_audit_reports_outdated_persona(self):
         agents = self.root / 'AGENTS.md'
-        agents.write_text(agents.read_text(encoding='utf-8').replace('persona v1', 'persona v0'), encoding='utf-8')
+        agents.write_text(archive.PERSONA_MARK.sub('<!-- zhiqu-student persona v0 -->', agents.read_text(encoding='utf-8')), encoding='utf-8')
         _, notes = archive.audit(self.root)
         self.assertTrue(any('人设有新版本' in n for n in notes), notes)
 
